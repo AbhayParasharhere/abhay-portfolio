@@ -1,7 +1,5 @@
 import React from 'react';
 import FadeIn from './FadeIn';
-import { ArrowUpRight, PlayCircle } from 'lucide-react';
-import Link from 'next/link';
 import Image from 'next/image';
 
 export default function CaseStudy() {
@@ -21,10 +19,10 @@ export default function CaseStudy() {
           </div>
 
           <h3 className="text-4xl md:text-5xl lg:text-7xl font-display text-white mb-8 leading-tight max-w-4xl tracking-tight">
-            95% stakeholder satisfaction. Replaced a multimillion-dollar org&apos;s core CRM. Led the build from proposal to production.
+            About 95% satisfaction in user testing. A new core CRM for a nonprofit. Led the build from proposal to beta.
           </h3>
           <p className="text-slate-400 text-lg max-w-3xl mb-16 leading-relaxed">
-            A 300-person organization was running on software that made everyone&apos;s job harder. I proposed replacing it, led the build, and shipped a system they actually wanted to use.
+            An organization was running on software that made everyone&apos;s job harder. I proposed a custom replacement, led the build, and shipped a system they actually wanted to use.
           </p>
         </div>
       </FadeIn>
@@ -38,10 +36,10 @@ export default function CaseStudy() {
               <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-700"></span>
               <h4 className="font-mono text-teal tracking-widest uppercase text-sm mb-4">01 &middot; The Problem</h4>
               <p className="mb-4 text-lg">
-                NACL is a multimillion-dollar nonprofit supporting individuals with developmental disabilities. Over 300 employees used their CRM every day. The system was Microsoft Power Apps. It worked in the way a spreadsheet works when you need a database: technically functional, practically painful.
+                NACL is a nonprofit supporting individuals with developmental disabilities. Their employees used an older CRM every day. It worked in the way a spreadsheet works when you need a database: technically functional, practically painful. The plan was to rebuild it in Microsoft Power Apps.
               </p>
               <p className="text-lg text-slate-400">
-                Board members couldn&apos;t pull operational data without asking someone to run a manual report. Employees fought the UI instead of doing their actual jobs. The analytics didn&apos;t exist. The limitations weren&apos;t edge cases. They were the daily reality for hundreds of people.
+                Board members couldn&apos;t pull operational data without asking someone to run a manual report. Employees fought the UI instead of doing their actual jobs. The analytics didn&apos;t exist. The limitations weren&apos;t edge cases. They were the daily reality for the people using it.
               </p>
             </div>
           </FadeIn>
@@ -53,7 +51,7 @@ export default function CaseStudy() {
               <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-700"></span>
               <h4 className="font-mono text-teal tracking-widest uppercase text-sm mb-4">02 &middot; The Decision</h4>
               <p className="mb-4 text-lg">
-                Nobody asked me to replace it. I sat in on enough workflows to see that patching Power Apps was a dead end. So I wrote a proposal: rebuild the entire thing from scratch, designed around how the organization actually operates. I made the case to leadership, got buy-in, and was brought on as the lead developer.
+                Nobody asked me for another option. I sat in on enough workflows to see that a Power Apps rebuild was a dead end. So I wrote a proposal: build the entire thing from scratch, designed around how the organization actually operates. I made the case to leadership, got buy-in, and was brought on as the lead developer.
               </p>
               <p className="text-lg text-slate-400">
                 I owned the architecture, the core implementation, user testing, and deployment. The team worked under my technical direction, but the design decisions and product calls were mine.
@@ -82,7 +80,7 @@ export default function CaseStudy() {
                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent opacity-60"></div>
                <div className="absolute bottom-4 left-6 z-30">
                  <p className="text-white font-medium text-sm md:text-base drop-shadow-md">Core Dashboard</p>
-                 <p className="text-slate-300 text-xs mt-1 drop-shadow-md">Next.js 14 & Supabase</p>
+                 <p className="text-slate-300 text-xs mt-1 drop-shadow-md">Next.js & Supabase (design screen)</p>
                </div>
             </div>
            </div>
@@ -95,13 +93,13 @@ export default function CaseStudy() {
               <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-teal shadow-[0_0_10px_rgba(32,201,151,0.8)]"></span>
               <h4 className="font-mono text-teal tracking-widest uppercase text-sm mb-4 text-white">03 &middot; What I Built</h4>
               <p className="mb-4 text-lg">
-                A multi-tenant SaaS CRM built to serve multiple organizations, each with 200+ employees. The frontend is Next.js. The backend runs on Supabase with PostgreSQL, row-level security policies for full tenant data isolation, role-based authentication, and real-time event handling.
+                A multi-tenant SaaS CRM built to serve multiple organizations, each setting up its own data tables, forms and roles. The frontend is Next.js. The backend runs on Supabase with PostgreSQL, row-level security policies for full tenant data isolation, and role-based authentication.
               </p>
               <p className="mb-4 text-lg text-slate-400">
-                On top of that: a board-level analytics dashboard so leadership could make operational decisions without waiting for anyone to compile a report. Stripe integration with concurrency handling for payment processing. Novu for the notification infrastructure. A migration system for schema evolution as the product grows.
+                On top of that: a board-level analytics dashboard so leadership can make operational decisions without waiting for anyone to compile a report. Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams. A migration system for schema evolution as the product grows.
               </p>
               <p className="text-lg text-slate-400">
-                Testing isn&apos;t an afterthought. Playwright covers the critical backend flows. GitHub Actions runs CI/CD on every push. The deployment pipeline catches regressions before they reach users.
+                Testing isn&apos;t an afterthought. Playwright covers the critical backend flows, with a GitHub Actions workflow to run it.
               </p>
             </div>
           </FadeIn>
@@ -127,7 +125,7 @@ export default function CaseStudy() {
                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent opacity-40"></div>
                <div className="absolute bottom-4 left-6 z-30">
                  <p className="text-white font-medium text-sm md:text-base drop-shadow-md">Reporting & Analytics</p>
-                 <p className="text-slate-300 text-xs mt-1 drop-shadow-md">Real-time operational KPIs</p>
+                 <p className="text-slate-300 text-xs mt-1 drop-shadow-md">Operational KPIs (design screen)</p>
                </div>
             </div>
            </div>
@@ -140,28 +138,12 @@ export default function CaseStudy() {
               <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-teal"></span>
               <h4 className="font-mono text-teal tracking-widest uppercase text-sm mb-4">04 &middot; The Outcome</h4>
               <p className="mb-4 text-lg text-white">
-                95% satisfaction across all stakeholder groups: employees, management, and board. The board now makes operational decisions directly from in-app analytics. Manual reporting workflows are gone.
+                About 95% satisfaction in an internal feedback survey during user testing, across employees, management, and board. PowerCompass Pro is in beta with real users.
               </p>
               <p className="text-lg text-slate-400">
-                PowerCompass Pro is designed as a multi-tenant platform. NACL is the first client. The architecture supports onboarding additional organizations without code changes. Launching July 2026 at powercompasspro.com.
+                PowerCompass Pro is designed as a multi-tenant platform. NACL is the first client. The architecture supports onboarding additional organizations without code changes. Launching January 2027 at powercompasspro.com.
               </p>
             </div>
-          </FadeIn>
-        </div>
-
-        {/* Video Link */}
-        <div className="max-w-3xl">
-          <FadeIn delay={0.5}>
-            <Link href="https://youtu.be/5j7n_2j5pmQ" target="_blank" className="flex items-center justify-between p-6 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-800 hover:border-teal/50 hover:-translate-y-1 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.2)] group">
-              <div className="flex items-center gap-4">
-                <PlayCircle className="w-10 h-10 text-slate-400 group-hover:text-teal transition-colors" />
-                <div>
-                  <h5 className="text-white font-medium mb-1">Watch Demo Video</h5>
-                  <p className="text-sm text-slate-400">A full walkthrough of the CRM capabilities.</p>
-                </div>
-              </div>
-              <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-teal" />
-            </Link>
           </FadeIn>
         </div>
 

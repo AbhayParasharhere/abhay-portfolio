@@ -52,11 +52,11 @@ export default async function Image() {
         </h1>
 
         <p style={{ fontSize: 48, color: '#94a3b8', margin: '0 0 80px 0' }}>
-          Full-Stack Engineer based in Vancouver
+          Full-Stack Engineer based in Nanaimo
         </p>
 
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 'auto', borderTop: '2px solid rgba(255,255,255,0.1)', paddingTop: '40px', width: '100%' }}>
-          <span style={{ fontSize: 36, color: '#e2e8f0' }}>abhayparashar.dev</span>
+          <span style={{ fontSize: 36, color: '#e2e8f0' }}>abhayparashar.com</span>
         </div>
       </div>
     ),

@@ -21,7 +21,7 @@ const FEATURED_PROJECTS = [
     description: "A brokerage needed a platform where brokers could manage training progress and client workflows without juggling multiple tools. I built the system end-to-end with a Next.js frontend and Django REST backend. JWT authentication handles user sessions while PostgreSQL stores training and client data. The platform runs in production and supports day-to-day operations for the team.",
     stack: ["Next.js", "Django REST", "JWT", "AWS EC2", "PostgreSQL", "Vercel"],
     githubUrl: "https://github.com/AbhayParasharhere",
-    liveUrl: "https://github.com/AbhayParasharhere", // Placeholder until supplied
+    liveUrl: "https://training-portal-pi.vercel.app",
     image: "/TrainingPortal_01_dashboard.png"
   },
   {
@@ -45,11 +45,6 @@ const NOTEWORTHY_PROJECTS = [
     title: "Weather Gallery",
     description: "Desktop app for weather, climate, and pollutant monitoring by region. Custom image gallery built with PIL improved user ratings by 20%.",
     stack: ["Python", "Tkinter", "Open Weather API", "PIL"],
-  },
-  {
-    title: "Bankist",
-    description: "Banking simulator with loan requests, transfers, and transaction history. All state management in vanilla JavaScript. No frameworks.",
-    stack: ["JavaScript", "HTML", "CSS"],
   },
   {
     title: "ASCII Adventure Game",

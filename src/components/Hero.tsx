@@ -17,7 +17,7 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-teal"></span>
           </span>
-          Available for new opportunities — Vancouver, BC
+          Available for new opportunities — Nanaimo, BC
         </div>
       </FadeIn>
 
@@ -41,7 +41,7 @@ export default function Hero() {
       
       <FadeIn delay={0.5} onMount>
         <p className="text-lg md:text-xl text-slate-400 max-w-2xl mb-12 leading-relaxed">
-          Full-stack engineer out of Vancouver with 4 years of professional experience across Canada and India. Right now I&apos;m finishing a multi-tenant CRM for a 300-person nonprofit and building an AI agent channel for a live manufacturing business. I care about software that works for the people using it, not just the people reviewing the pull request. <span className="text-slate-300">Graduating March 2026 and looking for a full-time engineering role in Canada.</span>
+          Full-stack engineer out of Nanaimo with 4 years of professional experience across Canada and India. Right now I&apos;m finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business. I care about software that works for the people using it, not just the people reviewing the pull request. <span className="text-slate-300">Graduated March 2026 and looking for a full-time engineering role in Canada.</span>
         </p>
       </FadeIn>
 
@@ -71,11 +71,7 @@ export default function Hero() {
           </div>
           <div className="w-1 h-1 rounded-full bg-slate-700 hidden sm:block"></div>
           <div className="flex items-center gap-2">
-            <span className="text-white font-medium">300+</span> users
-          </div>
-          <div className="w-1 h-1 rounded-full bg-slate-700 hidden sm:block"></div>
-          <div className="flex items-center gap-2">
-            <span className="text-white font-medium">2</span> products in market
+            <span className="text-white font-medium">2</span> products in use
           </div>
           <div className="w-1 h-1 rounded-full bg-slate-700 hidden sm:block"></div>
           <div className="flex items-center gap-2">

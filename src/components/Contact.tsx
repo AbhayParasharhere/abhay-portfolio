@@ -1,4 +1,5 @@
 'use client';
+import { RESUME_PDF } from '@/lib/site';
 import React from 'react';
 import { Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default function Contact() {
         </h3>
         
         <p className="text-lg text-slate-400 leading-relaxed mb-16 max-w-2xl mx-auto">
-          I&apos;m wrapping up my CS degree at VIU this March and looking for a full-time engineering role in Vancouver or remote in Canada. If you&apos;re building something that matters to real users and you need someone who can own the full stack from architecture to deployment, I&apos;d like to hear about it. No recruiters, no form letters. Just send me an email.
+          I finished my CS degree at VIU in March 2026 and I&apos;m looking for a full-time engineering role in Canada, remote or relocating. If you&apos;re building something that matters to real users and you need someone who can own the full stack from architecture to deployment, I&apos;d like to hear about it. No recruiters, no form letters. Just send me an email.
         </p>
 
         {/* AI Experience Bank Callout */}
@@ -65,15 +66,17 @@ export default function Contact() {
       </div>
 
       {/* Resume Download CTA (per instructions) */}
-      <div className="mb-24">
-        <Link 
-          href="/Resume_Parashar_StartupGeneralist_V3.pdf" 
-          target="_blank"
-          className="text-sm font-mono text-slate-500 hover:text-teal transition-colors border-b border-transparent hover:border-teal/50 pb-1"
-        >
-          Download Resume (PDF)
-        </Link>
-      </div>
+      {RESUME_PDF && (
+        <div className="mb-24">
+          <Link 
+            href={RESUME_PDF}
+            target="_blank"
+            className="text-sm font-mono text-slate-500 hover:text-teal transition-colors border-b border-transparent hover:border-teal/50 pb-1"
+          >
+            Download Resume (PDF)
+          </Link>
+        </div>
+      )}
       
         {/* Footer */}
         <footer className="border-t border-slate-800/50 pt-8 text-xs font-mono text-slate-500 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4 pb-8">

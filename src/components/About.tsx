@@ -30,13 +30,13 @@ export default function About() {
             </div>
             
             <p className="mb-6">
-              Before computer science, there was a manufacturing floor. My family runs an export business in India that has supplied companies like Disney and Lee Cooper for over twenty years. Starting at 17, running their CRM platform and writing client proposals taught me something most CS grads learn much later: software exists to solve a business problem or it doesn&apos;t need to exist.
+              Before computer science, there was a manufacturing floor: an export business in India that has supplied companies like Disney and Lee Cooper for over twenty years. Starting at 17, running their CRM platform and writing client proposals taught me something most CS grads learn much later: software exists to solve a business problem or it doesn&apos;t need to exist.
             </p>
             <p className="mb-6">
               That realization is what pulled me into a CS degree at Vancouver Island University. Not because I wanted to learn syntax, but because I kept seeing manual processes that software could fix and I wanted to be the person who could actually build the fix. Three co-op placements and a near-perfect GPA later, the instinct hasn&apos;t changed. Every project I take on starts with the same question: what&apos;s broken and who is it broken for?
             </p>
             <p>
-              These days, most of my hours go into PowerCompass Pro, a multi-tenant CRM I proposed and am shipping as the lead developer for a 300-person nonprofit. On the side, I&apos;m building an AI agent channel to automate client acquisition for my family&apos;s export operation. Both are live projects with real stakeholders and real consequences. That&apos;s the part I like.
+              These days, most of my hours go into PowerCompass Pro, a multi-tenant CRM I proposed and am shipping as the lead developer for a nonprofit. On the side, I&apos;m building an operations platform with AI agents for that export business. Both are live projects with real stakeholders and real consequences. That&apos;s the part I like.
             </p>
 
             <div className="clear-both"></div>
@@ -81,13 +81,13 @@ export default function About() {
                   <span className="text-teal mt-1">▹</span>
                   <div className="space-y-1">
                     <span className="text-white block">PowerCompass Pro</span>
-                    <span className="text-slate-500 font-normal text-xs uppercase tracking-wide">Launching July 2026</span>
+                    <span className="text-slate-500 font-normal text-xs uppercase tracking-wide">Launching January 2027</span>
                   </div>
                 </li>
                 <li className="flex gap-3 items-start">
                   <span className="text-teal mt-1">▹</span>
                   <div className="space-y-1">
-                    <span className="text-white block">AI Agent Channel</span>
+                    <span className="text-white block">Operations Platform</span>
                     <span className="text-slate-500 font-normal text-xs uppercase tracking-wide">A&amp;A Exports (active)</span>
                   </div>
                 </li>

@@ -1,5 +1,6 @@
 "use client";
 
+import { RESUME_PDF } from '@/lib/site';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -88,13 +89,15 @@ export default function Navigation() {
               {link.name.split('.')[1].trim()}
             </Link>
           ))}
-          <Link 
-            href="/Resume_Parashar_StartupGeneralist_V3.pdf" 
-            target="_blank"
-            className="font-mono text-xs bg-teal text-navy font-medium px-4 py-2 rounded hover:bg-teal/90 transition-all duration-200 ml-4 shadow-[0_0_15px_rgba(32,201,151,0.3)] hover:shadow-[0_0_25px_rgba(32,201,151,0.5)]"
-          >
-            Resume
-          </Link>
+          {RESUME_PDF && (
+            <Link 
+              href={RESUME_PDF}
+              target="_blank"
+              className="font-mono text-xs bg-teal text-navy font-medium px-4 py-2 rounded hover:bg-teal/90 transition-all duration-200 ml-4 shadow-[0_0_15px_rgba(32,201,151,0.3)] hover:shadow-[0_0_25px_rgba(32,201,151,0.5)]"
+            >
+              Resume
+            </Link>
+          )}
         </nav>
       </div>
     </header>

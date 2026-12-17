@@ -10,10 +10,10 @@ const EXPERIENCES = [
     role: "Software Engineer",
     period: "Jan 2024 — Present",
     bullets: [
-      "Proposed and led ground-up replacement of Microsoft Power Apps CRM for NACL; designed multi-tenant SaaS architecture serving multiple organizations, each with 200+ employees",
-      "Built full-stack system in Next.js + Supabase: schema design, row-level security policies, role-based auth, real-time data, board-level analytics dashboard",
-      "Ran structured user testing rounds with employees and board; maintained 95% satisfaction through iterative delivery",
-      "Built automated testing (Playwright) and CI/CD (GitHub Actions); integrated Stripe payment processing and Novu notifications"
+      "Proposed and led a custom CRM for NACL in place of a planned Microsoft Power Apps build; designed multi-tenant SaaS architecture for multiple organizations",
+      "Built full-stack system in Next.js + Supabase: schema design, row-level security policies, role-based auth, board-level analytics dashboard",
+      "Ran structured user testing rounds with employees and board; about 95% satisfaction in an internal feedback survey during user testing",
+      "Built automated testing (Playwright) and CI/CD (GitHub Actions); built scheduled in-app, email and Microsoft Teams notifications"
     ]
   },
   {
@@ -22,14 +22,14 @@ const EXPERIENCES = [
     period: "May 2023 — Sep 2023",
     bullets: [
       "Engineered solo R&D project: interactive ERD diagram tool that parses SQL schema definitions into draggable visual output using derived mathematical rules — Next.js + Django/DRF",
-      "Reduced diagram setup time by 20% and achieved 90% satisfaction rating on delivery",
+      "Reduced diagram setup time by an estimated 20%, with about 90% user satisfaction",
       "Collaborated with 30+ professionals across multiple client projects under tight deadlines"
     ]
   },
   {
     company: "VIU Help Desk",
     role: "CSCI Help Desk Assistant",
-    period: "Sep 2023 — May 2024",
+    period: "Sep 2024 — May 2025",
     bullets: [
       "Provided technical mentorship to undergraduate CS students on Data Structures, Algorithms, OOP, and debugging",
       "Created reference documentation adopted department-wide"
@@ -40,7 +40,7 @@ const EXPERIENCES = [
     role: "Google Developer Student Club Lead",
     period: "May 2022 — Dec 2022",
     bullets: [
-      "Led 12-person student team in Google Solution Challenger Competition — managed scope, deadlines, and cross-functional coordination",
+      "Led 12-person student team in Google Solution Challenge — managed scope, deadlines, and cross-functional coordination",
       "Hosted Git/Version Control workshops at VIU; collaborated with Google engineers for industry events",
       "Selected to attend Google's annual North America student leads summit for outstanding chapter performance"
     ]
