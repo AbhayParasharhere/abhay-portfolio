@@ -41,7 +41,7 @@ export default function Hero() {
       
       <FadeIn delay={0.5} onMount>
         <p className="text-lg md:text-xl text-slate-400 max-w-2xl mb-12 leading-relaxed">
-          Full-stack engineer out of Nanaimo with 4 years of professional experience across Canada and India. Right now I&apos;m finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business. I care about software that works for the people using it, not just the people reviewing the pull request. <span className="text-slate-300">Graduated March 2026 and looking for a full-time engineering role in Canada.</span>
+          Full-stack engineer out of Nanaimo building production software in Canada since January 2024. Right now I&apos;m finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business. I care about software that works for the people using it, not just the people reviewing the pull request. <span className="text-slate-300">Graduated March 2026 and looking for a full-time engineering role in Canada.</span>
         </p>
       </FadeIn>
 
@@ -75,7 +75,7 @@ export default function Hero() {
           </div>
           <div className="w-1 h-1 rounded-full bg-slate-700 hidden sm:block"></div>
           <div className="flex items-center gap-2">
-            <span className="text-white font-medium">4 yrs</span> experience
+            shipping since <span className="text-white font-medium">2024</span>
           </div>
         </div>
       </FadeIn>
