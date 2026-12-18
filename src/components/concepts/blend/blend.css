@@ -1399,11 +1399,17 @@ body:has(.bl) {
     height: auto;
     overflow: visible;
     perspective: none;
+    display: flex;
+    flex-direction: column;
   }
   .bl-real {
     position: relative;
+    order: 0;
     height: 100vh;
     height: 100svh;
+  }
+  .bl-reveal {
+    order: 1;
   }
   .bl-door {
     display: none;

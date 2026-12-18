@@ -149,6 +149,7 @@
   pointer-events: auto;
 }
 .bl-hint2 {
+  transition: opacity 0.6s;
   font-size: 13px;
   color: var(--mist);
   max-width: 28ch;
@@ -247,7 +248,7 @@
   z-index: 5;
   right: 14px;
   top: 72px;
-  bottom: 14px;
+  max-height: calc(100% - 86px);
   width: min(450px, calc(100vw - 28px));
   padding: 26px 24px 28px;
   overflow: auto;
@@ -451,7 +452,8 @@
     font-size: 30px;
   }
   .bl-hint2 {
-    display: none;
+    max-width: 21ch;
+    font-size: 12.5px;
   }
   .bl-prompt {
     bottom: calc(max(18px, env(safe-area-inset-bottom)) + 6px);
@@ -476,4 +478,9 @@
   .bl-prompt button {
     animation: none;
   }
+}
+
+.bl-hint2.is-off {
+  opacity: 0;
+  pointer-events: none;
 }
