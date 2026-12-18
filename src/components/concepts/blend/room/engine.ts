@@ -767,7 +767,69 @@ export function createEngine(o: EngineOpts): Engine {
   let paused = false;
   let nearId: StationId | null = null;
   let disposed = false;
-  let target: { x: number; z: number; station: StationId | null; t: number } | null = null;
+  type Target = { x: number; z: number; station: StationId | null; t: number; via: { x: number; z: number }[] };
+  let target: Target | null = null;
+
+  // walking routes: go round furniture instead of pushing against it
+  const segHits = (ax: number, az: number, bx: number, bz: number, r: Rect) => {
+    const inf = PR - 0.05;
+    const lo = [r.x0 - inf, r.z0 - inf];
+    const hi = [r.x1 + inf, r.z1 + inf];
+    const p = [ax, az];
+    const q = [bx - ax, bz - az];
+    let t0 = 0;
+    let t1 = 1;
+    for (let i = 0; i < 2; i++) {
+      if (Math.abs(q[i]) < 1e-9) {
+        if (p[i] < lo[i] || p[i] > hi[i]) return false;
+      } else {
+        let a = (lo[i] - p[i]) / q[i];
+        let b = (hi[i] - p[i]) / q[i];
+        if (a > b) [a, b] = [b, a];
+        t0 = Math.max(t0, a);
+        t1 = Math.min(t1, b);
+        if (t0 > t1) return false;
+      }
+    }
+    return true;
+  };
+  const firstHit = (ax: number, az: number, bx: number, bz: number) => COLLIDERS.find((r) => segHits(ax, az, bx, bz, r));
+  const plan = (fx: number, fz: number, tx: number, tz: number, depth = 0): { x: number; z: number }[] => {
+    const r = firstHit(fx, fz, tx, tz);
+    if (!r || depth > 3) return [{ x: tx, z: tz }];
+    const e = PR + 0.28;
+    const corners = [
+      { x: r.x0 - e, z: r.z0 - e },
+      { x: r.x1 + e, z: r.z0 - e },
+      { x: r.x0 - e, z: r.z1 + e },
+      { x: r.x1 + e, z: r.z1 + e },
+    ];
+    let best: { x: number; z: number }[] | null = null;
+    let bl = Infinity;
+    for (const c of corners) {
+      if (c.x < BOUNDS.x0 || c.x > BOUNDS.x1 || c.z < BOUNDS.z0 || c.z > BOUNDS.z1) continue;
+      if (firstHit(fx, fz, c.x, c.z)) continue;
+      const rest = plan(c.x, c.z, tx, tz, depth + 1);
+      const pts = [c, ...rest];
+      let len = 0;
+      let px = fx;
+      let pz = fz;
+      for (const q of pts) {
+        len += Math.hypot(q.x - px, q.z - pz);
+        px = q.x;
+        pz = q.z;
+      }
+      if (len < bl) {
+        bl = len;
+        best = pts;
+      }
+    }
+    return best ?? [{ x: tx, z: tz }];
+  };
+  const makeTarget = (x: number, z: number, station: StationId | null): Target => {
+    const pts = plan(player.x, player.z, x, z);
+    return { x, z, station, t: 0, via: pts.slice(0, -1) };
+  };
   const keys = new Set<string>();
   let alertT = -1;
   const packets: { m: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; idx: number }[] = [];
@@ -893,12 +955,12 @@ export function createEngine(o: EngineOpts): Engine {
         o.onOpen("agent");
         return;
       }
-      target = { x: STAND[id][0], z: STAND[id][1], station: id, t: 0 };
+      target = makeTarget(STAND[id][0], STAND[id][1], id);
       keys.clear();
       return;
     }
     if (ray.ray.intersectPlane(ground, gp)) {
-      target = { x: clamp(gp.x, BOUNDS.x0, BOUNDS.x1), z: clamp(gp.z, BOUNDS.z0, BOUNDS.z1), station: null, t: 0 };
+      target = makeTarget(clamp(gp.x, BOUNDS.x0, BOUNDS.x1), clamp(gp.z, BOUNDS.z0, BOUNDS.z1), null);
       keys.clear();
     }
   };
@@ -999,14 +1061,18 @@ export function createEngine(o: EngineOpts): Engine {
       mx /= l;
       mz /= l;
     } else if (target && !paused) {
-      const dx = target.x - player.x;
-      const dz = target.z - player.z;
+      const wp = target.via[0] ?? target;
+      const dx = wp.x - player.x;
+      const dz = wp.z - player.z;
       const d = Math.hypot(dx, dz);
       target.t += dt;
-      if (d < 0.16 || target.t > 7) {
+      if (target.via.length && d < 0.3) {
+        target.via.shift();
+      } else if (d < 0.16 || target.t > 10) {
         const st = target.station;
+        const near = Math.hypot(target.x - player.x, target.z - player.z) < 1.3;
         target = null;
-        if (st) openStation(st);
+        if (st && near) openStation(st);
       } else {
         mx = dx / d;
         mz = dz / d;
@@ -1313,7 +1379,7 @@ export function createEngine(o: EngineOpts): Engine {
     },
     goTo(id) {
       keys.clear();
-      target = { x: STAND[id][0], z: STAND[id][1], station: id, t: 0 };
+      target = makeTarget(STAND[id][0], STAND[id][1], id);
     },
     interactNearest() {
       if (nearId && !paused) openStation(nearId);
