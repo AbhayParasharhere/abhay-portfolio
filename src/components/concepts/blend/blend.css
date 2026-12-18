@@ -45,7 +45,7 @@ body:has(.bl) {
 .bl :where(ul, ol) {
   list-style: none;
 }
-.bl a {
+.bl :where(a) {
   color: inherit;
   text-decoration: none;
 }
