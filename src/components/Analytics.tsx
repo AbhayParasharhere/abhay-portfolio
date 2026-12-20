@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { initAnalytics, track } from "@/lib/analytics";
 
 // Starts analytics and records four things with no personal data:
@@ -114,5 +115,17 @@ export default function Analytics() {
     };
   }, []);
 
-  return null;
+  // Vercel's own cookie-free counter adds visitor country, device and browser, which PostHog's cookie-free mode cannot.
+  return (
+    <VercelAnalytics
+      beforeSend={(event) => {
+        try {
+          if (window.localStorage.getItem("ap_notrack") === "1") return null;
+        } catch {
+          /* storage blocked: count it */
+        }
+        return event;
+      }}
+    />
+  );
 }

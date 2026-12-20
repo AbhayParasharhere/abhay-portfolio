@@ -2,8 +2,8 @@ import posthog from "posthog-js";
 
 // Anonymous, cookie-free visitor analytics (PostHog).
 // The project key below is public and write-only: it can send events, nothing else.
-// Set NEXT_PUBLIC_POSTHOG_KEY (Vercel project settings), or paste the key between the quotes after `||`.
-const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || "";
+// This is the project token from PostHog (Settings > Project). NEXT_PUBLIC_POSTHOG_KEY overrides it for tests.
+const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || "phc_pygcDQyGpPTG3KoTPEfGs67xhMe4WCdsLkAfE2xSCuqU";
 const POSTHOG_HOST = "https://us.i.posthog.com";
 
 // Events only come from the real site, never from localhost or preview builds.
