@@ -373,7 +373,7 @@ body:has(.bl) {
   container-type: inline-size;
 }
 .bl-rv-title {
-  font-size: min(14.2cqw, 104px);
+  font-size: min(10.6cqw, 104px);
   white-space: nowrap;
 }
 .bl-rv-headline {
@@ -496,7 +496,7 @@ body:has(.bl) {
     padding-top: calc(var(--head) + 2vh);
   }
   .bl-rv-title {
-    font-size: 42px;
+    font-size: min(10.6cqw, 42px);
   }
   .bl-rv-headline {
     font-size: 19px;
@@ -1443,6 +1443,6 @@ body:has(.bl) {
 @media (min-width: 900px) and (max-height: 720px) {
   .pc-pause, .pc-comparison p, .pc-context { font-size: 16px; }
   .bl-rv-lede { font-size: 20px; }
-  .bl-rv-title { font-size: min(14.2cqw, 52px); }
+  .bl-rv-title { font-size: min(10.6cqw, 52px); }
   .pc-comparison { margin-top: 16px; }
 }
