@@ -11,9 +11,10 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "At Charvar Networks, I proposed and led development of PowerCompass Pro, a multi-tenant CRM now in beta. I work directly with the people who use it, from gathering requirements to rolling out new features.",
+  hook: "Before I wrote software for businesses, I helped run one.",
+  intro: "At Charvar Networks, I proposed and led development of PowerCompass Pro, a multi-tenant CRM now in beta. I work directly with our clients, from understanding how they operate to building the features they need.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "Read the case study",
+  seeWork: "See how I built it",
   getInTouch: "Email me",
   resume: "Résumé (PDF)",
 } as const;
@@ -43,8 +44,8 @@ export const BUILDING = {
 export const STORY = {
   section: "PowerCompass",
   tag: "Charvar Networks · CRM in beta",
-  headline: "Building a nonprofit’s core CRM from the ground up",
-  lede: "When the board at NACL needed an operational report, someone on staff had to compile it by hand. Today, board members can pull up the numbers themselves.",
+  headline: "Why I paused development for a sprint",
+  lede: "The screens I’d designed made sense to me. Then I watched staff try to use them.",
   /** A quiet row under the heading. Keep every number backed by the experience bank. */
   evidence: {
     label: "From the build",
@@ -65,14 +66,14 @@ export const STORY = {
   decision: {
     label: "Testing with staff",
     body: [
-      "During testing, I found that some of the screens I’d designed didn’t fit the way staff worked. I paused feature development for a sprint and asked six employees to walk me through their routines.",
-      "I rebuilt those screens using what they showed me. The changes passed the next round of testing, and we added a workflow review to the development process.",
+      "I put new features on hold and asked six employees to walk me through a typical day.",
+      "I redesigned the screens around those routines. They passed the next round of testing, and we made workflow reviews a regular part of development.",
     ],
   },
   built: {
     label: "Data access and reporting",
     body: [
-      "A board member needs to see trends across the organization. Whether they can open an individual record is a separate question.",
+      "Staff used to prepare reports by hand for NACL’s board. Board members can now check those figures on a dashboard without needing access to individual records.",
       "I built the dashboard in Next.js and used PostgreSQL row-level security in Supabase to control which records each person can access. The database enforces those rules even when a request comes from outside the app.",
       "I wrote Playwright tests for the critical workflows.",
     ],
@@ -80,7 +81,7 @@ export const STORY = {
   outcome: {
     label: "The beta",
     body: [
-      "I led four full product reviews, onboarded clients and answered users’ technical questions. I also gathered new requirements directly from clients as they tried the software.",
+      "I led four product reviews and helped clients get started. As they tried the software, I answered questions and gathered their feedback for the next release.",
       "An internal survey of NACL employees and board members during user testing put satisfaction at about 95%.",
     ],
   },
@@ -89,7 +90,7 @@ export const STORY = {
    * (sample data only). The page labels each one so nobody mistakes a mockup for the product.
    */
   screens: {
-    dashboard: { kind: "mockup", title: "Core dashboard", note: "Next.js & Supabase", src: "/concepts/pc-dashboard.webp" },
+    dashboard: { kind: "mockup", title: "Core dashboard", note: "Design mockup", src: "/concepts/pc-dashboard.webp" },
     analytics: { kind: "mockup", title: "Reporting & analytics", note: "Board view", src: "/concepts/pc-analytics.webp" },
   },
   pitch: "A bug in live updates at A&A Exports",
@@ -133,14 +134,15 @@ export const SHOTS: readonly Shot[] = [
 export const CONTACT = {
   eyebrow: "Nanaimo, BC · Canada",
   title: "Get In Touch",
-  body: "I’m looking for a full-time software engineering role in Canada. I’m based in Nanaimo, BC, and open to relocation or remote work. The easiest way to reach me is by email.",
+  body: "I’m looking for a full-time junior software engineering role in Canada. I’m open to remote work or relocation.",
   sayHello: "Email Abhay",
   footer: "Designed & built by Abhay Parashar",
 } as const;
 
 export const ABOUT = [
   "My mother runs a manufacturing business in India. Before studying computer science, I spent two years helping her manage customer inquiries, prepare proposals and troubleshoot software for the team.",
-  "A few years later, I found myself building the kind of software I used to work with.",
+  "I’ve since built an operations tool for that same team.",
+  "I’m learning AI engineering by building a portfolio assistant with the Gemini API. One problem I’m working on is getting it to say “I don’t know” when my project notes don’t answer a question.",
   "I graduated from Vancouver Island University in March 2026 with a BSc in Computer Science, a 4.23/4.33 GPA and three co-op terms. Outside of work, I enjoy boxing, learning languages and building small side projects.",
 ] as const;
 

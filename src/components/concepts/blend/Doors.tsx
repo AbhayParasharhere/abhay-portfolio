@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { HERO, LINKS, RESUME, STORY } from "../copy";
 import { RESUME_PDF } from "@/lib/site";
 import { startVarType } from "./varType";
@@ -60,10 +60,8 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         </div>
         {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
         <div className="bl-copy">
+          <p className="bl-hook">{HERO.hook}</p>
           <p className="bl-intro">{HERO.intro}</p>
-          <p className="bl-looking">
-            <mark>{HERO.looking}</mark>
-          </p>
           <div className="bl-ctas">
             <a className="bl-btn bl-btn--main" href="#story" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
@@ -104,7 +102,18 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
   );
 }
 
+// Keep in sync with the static layout in blend.css, including screen rotation.
+const staticQuery = "(max-width: 899px), (max-height: 550px), (pointer: coarse), (prefers-reduced-motion: reduce)";
+function watchLayout(onChange: () => void) {
+  const media = window.matchMedia(staticQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+const isStatic = () => window.matchMedia(staticQuery).matches;
+const serverLayout = () => true;
+
 export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEvent<HTMLButtonElement>) => void; onWarm: () => void }) {
+  const reduced = useSyncExternalStore(watchLayout, isStatic, serverLayout);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const realRef = useRef<HTMLDivElement>(null);
@@ -115,7 +124,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage || !realRef.current || !leftRef.current || !rightRef.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stage.dataset.swap = "0";
 
     let tension = 0;
     let lastScroll = -1e9;
@@ -136,10 +145,14 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     };
 
     if (reduced) {
-      const onS = () => setTone(window.scrollY < window.innerHeight * 0.6 ? "light" : "dark");
+      const hero = realRef.current;
+      const onS = () => setTone(hero.getBoundingClientRect().bottom > 60 ? "light" : "dark");
+      const observer = new ResizeObserver(onS);
+      observer.observe(hero);
       onS();
       window.addEventListener("scroll", onS, { passive: true });
       return () => {
+        observer.disconnect();
         window.removeEventListener("scroll", onS);
         vt.destroy();
       };
@@ -214,14 +227,20 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
+      stage.dataset.swap = "0";
+      [left, right, reveal, shot, ...hH, ...hV].forEach((el) => el?.style.removeProperty("transform"));
+      [glow, dim, ...shades].forEach((el) => el?.style.removeProperty("opacity"));
       vt.destroy();
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <section className="bl-doors" ref={sectionRef} id="top" aria-label="Introduction">
-      <span id="story" aria-hidden="true" style={{ position: "absolute", top: "172vh", left: 0, width: 1, height: 1 }} />
+      <span id="story" aria-hidden="true" />
       <div className="bl-stage" ref={stageRef} data-swap="0">
+        <div className="bl-real" ref={realRef}>
+          <HeroFace kind="real" onEnter={onEnter} onWarm={onWarm} />
+        </div>
         {/* behind the doors: the first panel of the PowerCompass story */}
         <div className="bl-reveal" id="story-open">
           <i className="bl-rv-glow" aria-hidden="true" />
@@ -269,9 +288,6 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
         <div className="bl-door bl-door--r" ref={rightRef}>
           <HeroFace kind="clone" onEnter={onEnter} onWarm={onWarm} />
           <i className="bl-shade" aria-hidden="true" />
-        </div>
-        <div className="bl-real" ref={realRef}>
-          <HeroFace kind="real" onEnter={onEnter} onWarm={onWarm} />
         </div>
       </div>
     </section>
