@@ -9,7 +9,7 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "At Charvar Networks, I’m building a CRM for a local nonprofit. I write the database access rules and work directly with the staff who use the software, from onboarding to beta testing.",
+  intro: "At Charvar Networks, I’m building a CRM for a local nonprofit. I write database access rules, onboard clients and work directly with staff during beta testing.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "Read the CRM story",
   getInTouch: "Email me",
@@ -81,9 +81,9 @@ export const ABOUT = [
 
 export const EXPERIENCE = [
   {
-    company: "Charvar Networks", role: "Software Engineer · Full-time", period: "Jan 2024 – Present",
+    company: "Charvar Networks", role: "Lead Software Engineer · Full-time", period: "Jan 2024 – Present",
     bullets: [
-      "Joined Charvar during my degree and led development of PowerCompass Pro through beta. I reviewed pull requests against the database schema and checked the access policies before merging.",
+      "Joined Charvar during my degree and led development of PowerCompass Pro through beta. I reviewed 200+ pull requests, checking changes against the database schema and checked the access policies before merging.",
       "Built configurable forms and role-based access for a CRM designed to serve multiple organizations.",
       "Onboarded clients and worked directly with beta users. I also built scheduled alerts for the app, email and Microsoft Teams.",
     ],
