@@ -112,6 +112,49 @@ function watchLayout(onChange: () => void) {
 const isStatic = () => window.matchMedia(staticQuery).matches;
 const serverLayout = () => true;
 
+/** An illustrative goal, kept independent of any client data or private product UI. */
+function GoalExample() {
+  return (
+    <figure className="pc-example">
+      <div className="pc-board">
+        <div className="pc-sheet">
+          <div className="pc-mode">
+            <span>Sample goal</span>
+            <div role="radiogroup" aria-label="Compare goal layouts">
+              <label><input type="radio" name="pc-layout" value="before" />Before</label>
+              <label><input type="radio" name="pc-layout" value="after" defaultChecked />After</label>
+            </div>
+          </div>
+          <div className="pc-goal">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <rect x="5" y="3" width="22" height="23" rx="5" />
+              <path d="M5 16h22M5 8h22M9 26v3m14-3v3M13 21h6" />
+              <circle cx="9" cy="21" r="1" /><circle cx="23" cy="21" r="1" />
+            </svg>
+            <strong>Take the bus to work</strong>
+          </div>
+          <div className="pc-views">
+            <p className="pc-before">Two of the three steps for this goal are complete. The person has chosen a bus route and found the nearest stop. The remaining step is to ride the route independently.</p>
+            <div className="pc-after">
+              <div className="pc-meter"><i /><i /><i /><span>2 of 3 complete</span></div>
+              <ol>
+                {["Choose a bus route", "Find the nearest stop", "Ride independently"].map((text, i) => (
+                  <li key={text}>
+                    <span aria-hidden="true">{i === 2 ? "→" : "✓"}</span>
+                    <span className="sr-only">{i === 2 ? "Next" : "Complete"} </span>{text}
+                    {i === 2 && <b>Next</b>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span>Illustration</span> {STORY.redesign}</figcaption>
+    </figure>
+  );
+}
+
 export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEvent<HTMLButtonElement>) => void; onWarm: () => void }) {
   const reduced = useSyncExternalStore(watchLayout, isStatic, serverLayout);
   const sectionRef = useRef<HTMLElement>(null);
@@ -161,7 +204,6 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     let target = 0;
     let cur = 0;
     let open = -1;
-    let settle = -1;
     let raf = 0;
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -180,11 +222,8 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     const reveal = stage.querySelector<HTMLElement>(".bl-reveal");
     const glow = stage.querySelector<HTMLElement>(".bl-rv-glow");
     const dim = stage.querySelector<HTMLElement>(".bl-rv-dim");
-    const hH = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--h"));
-    const hV = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--v"));
     const write = () => {
       const o = ease(clamp((cur - 0.07) / 0.5));
-      const s = clamp((cur - 0.5) / 0.28);
       tension = o;
       // flip as soon as the doors start to open: the dark bar reads on paper and on plum, ink on paper does not
       setTone(o < 0.1 ? "light" : "dark");
@@ -197,11 +236,6 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
         if (reveal) reveal.style.transform = `scale(${(1.12 - o * 0.12).toFixed(4)})`;
         if (glow) glow.style.opacity = o.toFixed(3);
         if (dim) dim.style.opacity = (0.72 * (1 - o)).toFixed(3);
-      }
-      if (Math.abs(s - settle) > 0.0004) {
-        settle = s;
-        hH.forEach((e) => (e.style.transform = `scaleX(${s.toFixed(4)})`));
-        hV.forEach((e) => (e.style.transform = `scaleY(${s.toFixed(4)})`));
       }
     };
     const tick = () => {
@@ -226,7 +260,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
       stage.dataset.swap = "0";
-      [left, right, reveal, ...hH, ...hV].forEach((el) => el?.style.removeProperty("transform"));
+      [left, right, reveal].forEach((el) => el?.style.removeProperty("transform"));
       [glow, dim, ...shades].forEach((el) => el?.style.removeProperty("opacity"));
       vt.destroy();
     };
@@ -243,37 +277,15 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
         <div className="bl-reveal" id="story-open">
           <i className="bl-rv-glow" aria-hidden="true" />
           <i className="bl-rv-dim" aria-hidden="true" />
-          <div className="bl-rv-grid">
-            <div className="bl-rv-cell bl-rv-cell--a">
-              <p className="bl-eyebrow bl-rv-tag">{STORY.tag}</p>
-              <h2 className="bl-disp bl-rv-title">{STORY.section}</h2>
-              <i className="bl-hl bl-hl--h" style={{ bottom: 0 }} />
+          <div className="pc-scene">
+            <div className="pc-copy">
+              <p className="bl-eyebrow">{STORY.section} Pro · {STORY.tag}</p>
+              <h2 className="bl-disp">{STORY.headline}<span>.</span></h2>
+              <p>{STORY.lede}</p>
+              <p>{STORY.context}</p>
+              <p>{STORY.pause}</p>
             </div>
-            <div className="bl-rv-cell bl-rv-cell--b">
-              <h3 className="bl-rv-headline">{STORY.headline}</h3>
-              <i className="bl-hl bl-hl--v" style={{ left: 0 }} />
-              <i className="bl-hl bl-hl--h" style={{ bottom: 0 }} />
-            </div>
-            <div className="bl-rv-cell bl-rv-cell--c">
-              <p className="bl-rv-lede">{STORY.lede}</p>
-              <p className="pc-context">{STORY.context}</p>
-            </div>
-            <div className="bl-rv-cell bl-rv-cell--d">
-              <p className="pc-pause">{STORY.pause}</p>
-              <figure className="pc-comparison">
-                <div className="pc-sketch" aria-hidden="true">
-                  <div><span>Before</span><i /><i /><i /><i /><i /></div>
-                  <div><span>After</span>
-                    <b><i /></b><b><i /></b><b><i /></b>
-                  </div>
-                </div>
-                <figcaption>
-                  <span className="bl-eyebrow">Goal setting · illustration</span>
-                  <p>{STORY.redesign}</p>
-                </figcaption>
-              </figure>
-              <i className="bl-hl bl-hl--v" style={{ left: 0 }} />
-            </div>
+            <GoalExample />
           </div>
         </div>
 
