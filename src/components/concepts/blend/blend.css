@@ -209,6 +209,12 @@ body:has(.bl) {
   position: relative;
   height: 300vh;
 }
+.bl-doors > #story {
+  position: absolute;
+  top: 172vh;
+  width: 1px;
+  height: 1px;
+}
 .bl-stage {
   position: sticky;
   top: 0;
@@ -502,7 +508,7 @@ body:has(.bl) {
     font-size: 14px;
   }
   .bl-reveal .bl-cap {
-    display: none;
+    font-size: 13px;
   }
 }
 
@@ -1197,37 +1203,36 @@ body:has(.bl) {
   cursor: default;
 }
 
-/* ───────── reduced motion: a still page, no sticky doors ───────── */
-@media (prefers-reduced-motion: reduce) {
+/* Let each swipe move the page directly. See staticQuery in Doors.tsx. */
+@media (max-width: 899px), (max-height: 550px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .bl-doors {
     height: auto;
-  }
-  .bl-stage {
-    position: relative;
-    height: auto;
-    overflow: visible;
-    perspective: none;
     display: flex;
     flex-direction: column;
+  }
+  .bl-stage {
+    display: contents;
+  }
+  .bl-doors > #story {
+    position: static;
+    order: 1;
+    height: 0;
   }
   .bl-real {
     position: relative;
     order: 0;
-    height: 100vh;
-    height: 100svh;
-  }
-  .bl-reveal {
-    order: 1;
+    height: auto;
   }
   .bl-door {
     display: none;
   }
   .bl-reveal {
+    order: 2;
     position: relative;
     inset: auto;
     transform: none;
-    padding-top: 8vh;
-    padding-bottom: 10vh;
+    padding-top: calc(var(--head) + 12px);
+    padding-bottom: 32px;
   }
   .bl-rv-dim {
     display: none;
@@ -1487,4 +1492,19 @@ body:has(.bl) {
 .bl-xp--sub .bl-xp-list li {
   font-size: 15px;
   color: oklch(0.955 0.02 85 / 0.78);
+}
+
+@media (max-width: 899px) {
+  .bl-chap, .bl-pitch, .bl-sec {
+    padding-block: 44px;
+  }
+  .bl-sec, .bl-contact {
+    scroll-margin-top: var(--head);
+  }
+  .bl-chap { gap: 18px; }
+  .bl-work { gap: 40px; }
+  .bl-sec-h { margin-bottom: 24px; }
+  .bl-contact { padding-top: 48px; }
+  .bl-rv-lede { font-size: 16px; }
+  .bl-reveal .bl-win img { height: auto; }
 }

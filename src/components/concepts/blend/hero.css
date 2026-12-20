@@ -49,7 +49,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: space-between;
   row-gap: 1.2vh;
-  grid-template-areas: "badge" "mid" "head" "card" "copy";
+  grid-template-areas: "badge" "mid" "head" "copy" "card";
 }
 .bl-badges {
   grid-area: badge;
@@ -185,14 +185,15 @@
   align-content: end;
 }
 .bl-intro,
-.bl-looking {
+.bl-hook {
   margin: 0;
   max-width: 64ch;
   font-size: 14.5px;
   line-height: 1.45;
   color: var(--ink-soft);
 }
-.bl-looking mark {
+.bl-hook {
+  width: fit-content;
   background: transparent;
   color: var(--ink-hero);
   font-weight: 600;
@@ -325,7 +326,7 @@
   }
 }
 
-/* phone: the vermilion shows as a band behind the buttons */
+/* phone: the vermilion shows as a band behind the optional tour */
 .bl-face::after {
   content: "";
   position: absolute;
@@ -580,7 +581,7 @@
     margin-top: 2.2vh;
   }
   .bl-intro,
-  .bl-looking {
+  .bl-hook {
     font-size: clamp(15px, 1.25vw, 19px);
     line-height: 1.55;
     max-width: 56ch;
@@ -644,7 +645,7 @@
     margin-top: 1.4vh;
   }
   .bl-intro,
-  .bl-looking {
+  .bl-hook {
     font-size: 14.5px;
     line-height: 1.45;
   }
@@ -662,7 +663,7 @@
 }
 @media (max-width: 899px) and (max-height: 760px) {
   .bl-intro,
-  .bl-looking {
+  .bl-hook {
     font-size: 13px;
     line-height: 1.4;
   }
@@ -700,7 +701,7 @@
     font-size: 23px;
   }
   .bl-intro,
-  .bl-looking {
+  .bl-hook {
     font-size: 12.5px;
     line-height: 1.36;
   }
@@ -744,4 +745,40 @@
   .bl-menu-ico i {
     transition: none;
   }
+}
+
+@media (max-width: 899px), (max-height: 550px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .bl-real .bl-face {
+    position: relative;
+  }
+  .bl-real .bl-face-in {
+    height: auto;
+  }
+}
+@media (min-width: 900px) and (pointer: coarse), (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .bl-real .bl-face-in {
+    min-height: calc(100svh - var(--head) - 6vh);
+  }
+}
+@media (max-width: 899px) {
+  .bl-face-in { row-gap: 16px; }
+  .bl-copy { gap: 12px; }
+  .bl-intro, .bl-hook {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .bl-hook {
+    box-shadow: none;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .bl-ctas { gap: 8px 16px; margin-top: 2px; }
+  .bl-3d { min-height: 76px; }
+  .bl-3d-img { min-height: 72px; }
+  .bl-3d-s { display: none; }
+}
+@media (max-width: 380px) {
+  .bl-ctas { gap: 8px; }
+  .bl-btn { font-size: 14px; gap: 6px; }
+  .bl-btn--main { padding-inline: 13px; }
 }
