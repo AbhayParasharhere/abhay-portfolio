@@ -549,20 +549,30 @@
   .bl-face-in {
     grid-template-columns: minmax(0, 1fr) var(--panel-w);
     column-gap: calc(var(--pad) * 1.6);
-    grid-template-rows: auto auto auto 1fr;
+    /* one group (pills, name, title, intro, actions), centred between two spacer rows, so spare height becomes even margin instead of a hole mid-column */
+    grid-template-rows: minmax(0, 0.85fr) auto auto auto auto minmax(0, 1.15fr);
     align-content: stretch;
     grid-template-areas:
+      ". card"
       "badge card"
       "mid card"
       "head card"
-      "copy card";
+      "copy card"
+      ". card";
   }
   .bl-face .bl-nrow {
     --cap: clamp(88px, 14vh, 180px);
   }
   .bl-mid {
     align-self: start;
-    padding-top: 1.4vh;
+    padding-top: clamp(14px, 2.6vh, 30px);
+  }
+  .bl-copy {
+    align-content: start;
+    margin-top: clamp(18px, 3.4vh, 40px);
+  }
+  .bl-ctas {
+    margin-top: clamp(10px, 1.8vh, 20px);
   }
   .bl-headline {
     max-width: 30ch;
@@ -571,11 +581,12 @@
   }
   .bl-intro,
   .bl-looking {
-    font-size: clamp(14px, 1.12vw, 17px);
+    font-size: clamp(15px, 1.25vw, 19px);
     line-height: 1.55;
+    max-width: 56ch;
   }
   .bl-3d {
-    align-self: end;
+    align-self: center;
     height: min(100%, 740px);
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
@@ -623,7 +634,10 @@
     padding-bottom: 2.4vh;
   }
   .bl-mid {
-    padding-top: 0;
+    padding-top: 1vh;
+  }
+  .bl-copy {
+    margin-top: 2.2vh;
   }
   .bl-headline {
     font-size: clamp(28px, 3vw, 42px);
@@ -631,8 +645,8 @@
   }
   .bl-intro,
   .bl-looking {
-    font-size: 13.5px;
-    line-height: 1.42;
+    font-size: 14.5px;
+    line-height: 1.45;
   }
   .bl-3d-s {
     display: none;
