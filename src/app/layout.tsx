@@ -3,6 +3,7 @@ import { Outfit, DM_Sans } from "next/font/google";
 import CursorSpotlight from "@/components/CursorSpotlight";
 import SideRails from "@/components/SideRails";
 import Navigation from "@/components/Navigation";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -37,6 +38,7 @@ export default function RootLayout({
         <CursorSpotlight />
         <Navigation />
         <SideRails />
+        <Analytics />
 
         <main className="relative z-10 flex flex-col w-full">
           {children}

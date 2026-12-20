@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
+import { track } from '@/lib/analytics';
 import { Send, Bot, User, Loader2, MessageSquare, X } from 'lucide-react';
 
 const SUGGESTIONS = [
@@ -50,6 +51,7 @@ export default function Chatbot() {
 
     const textToSubmit = presetText || input;
     if (!textToSubmit.trim()) return;
+    track('chat_message_sent', { suggested: !!presetText, turn: messages.filter(m => m.role === 'user').length + 1 });
 
     const newMessage: Message = {
       id: Date.now().toString(),
@@ -73,6 +75,7 @@ export default function Chatbot() {
       const data = await response.json();
 
       if (response.status === 429) {
+        track('chat_limit_reached');
         setLimitReached(true);
         setMessages(prev => [...prev, {
           id: Date.now().toString(),
@@ -227,7 +230,7 @@ export default function Chatbot() {
           </div>
         )}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => { if (!isOpen) track('chat_opened'); setIsOpen(!isOpen); }}
           className={`w-14 h-14 rounded-full shadow-[0_0_20px_rgba(32,201,151,0.2)] flex items-center justify-center transition-all duration-300 hover:scale-105 ring-[8px] ring-[#0A1128] ${isOpen ? 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700' : 'bg-teal text-navy hover:bg-teal/90'}`}
           aria-label="Toggle Experience Bank Chat"
         >
