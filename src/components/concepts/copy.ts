@@ -107,7 +107,28 @@ export type Shot = {
   h: number;
   alt: string;
 };
-export const SHOTS: readonly Shot[] = [];
+export const SHOTS: readonly Shot[] = [
+  {
+    chapter: "problem",
+    kind: "product",
+    title: "Forms staff define themselves",
+    note: "The Data Forms admin screen. Sample account; organization name and logo removed.",
+    src: "/concepts/pc-forms.webp",
+    w: 1413,
+    h: 778,
+    alt: "PowerCompass Pro Data Forms admin screen listing forms such as Allergies, Daily Journal and Daily Personal Care, each with its fields",
+  },
+  {
+    chapter: "built",
+    kind: "product",
+    title: "Data access, set per role",
+    note: "Create, read, update and delete rights for each table. Sample account; organization name and logo removed.",
+    src: "/concepts/pc-access.webp",
+    w: 1413,
+    h: 800,
+    alt: "PowerCompass Pro role editor with a Data Access table that sets create, read, update and delete permissions for each table",
+  },
+];
 
 export const CONTACT = {
   eyebrow: "Nanaimo, BC · Canada",
