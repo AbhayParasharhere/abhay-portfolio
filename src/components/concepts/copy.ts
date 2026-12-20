@@ -9,7 +9,7 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "At Charvar Networks, I led the build of a CRM for a local nonprofit. Its board can now pull up reports that staff used to compile by hand.",
+  intro: "At Charvar Networks, I proposed and led development of PowerCompass Pro, a multi-tenant CRM now in beta. I work directly with the people who use it, from gathering requirements to rolling out new features.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "Read the case study",
   getInTouch: "Email me",
@@ -26,73 +26,73 @@ export const BUILDING = {
 export const STORY = {
   section: "PowerCompass",
   tag: "Charvar Networks · CRM in beta",
-  headline: "The screens made sense to me. Then I watched staff use them.",
-  lede: "I proposed PowerCompass Pro at Charvar Networks and led development through beta. I designed the database, built the reporting dashboard and ran testing sessions with the people who would use it.",
+  headline: "Building a nonprofit’s core CRM from the ground up",
+  lede: "When the board at NACL needed an operational report, someone on staff had to compile it by hand. Today, board members can pull up the numbers themselves.",
   problem: {
-    label: "The reporting bottleneck",
+    label: "The proposal",
     body: [
-      "NACL supports people with developmental disabilities. Its board needed a way to see what was happening across the organization without asking staff to prepare a report every time.",
-      "The plan was to rebuild the old CRM in Microsoft Power Apps. I proposed a custom application where staff could configure their own forms and the board could check the numbers directly.",
+      "NACL is a nonprofit that supports people with developmental disabilities. The original plan was to rebuild its existing CRM in Microsoft Power Apps.",
+      "I proposed a custom application that would let staff configure their own forms and give the board a reporting dashboard. Once the proposal was approved, I led the build at Charvar.",
     ],
   },
   decision: {
-    label: "What six interviews changed",
+    label: "Testing with staff",
     body: [
-      "When we tested the first screens, I realized I’d misunderstood how staff did some of their day-to-day work.",
-      "I paused feature development for a sprint and asked six employees to walk me through those tasks. I rebuilt the affected screens around their routines. The new versions passed the next round of testing, and I made workflow reviews a regular part of development.",
+      "During testing, I found that some of the screens I’d designed didn’t fit the way staff worked. I paused feature development for a sprint and asked six employees to walk me through their routines.",
+      "I rebuilt those screens using what they showed me. The changes passed the next round of testing, and we added a workflow review to the development process.",
     ],
   },
   built: {
-    label: "Who gets to see the records?",
+    label: "Data access and reporting",
     body: [
-      "The board needed a summary. Access to the individual records behind it was a separate decision.",
-      "I built the dashboard in Next.js and put the access rules in PostgreSQL using Supabase row-level security. Each organization could configure its own roles and forms. The database still enforced those rules if a request came from outside the interface.",
-      "I wrote Playwright tests for critical workflows and set up GitHub Actions to run them on code changes.",
+      "A board member needs to see trends across the organization. Whether they can open an individual record is a separate question.",
+      "I built the dashboard in Next.js and used PostgreSQL row-level security in Supabase to control which records each person can access. The database enforces those rules even when a request comes from outside the app.",
+      "I wrote Playwright tests for critical workflows and set up GitHub Actions to run them.",
     ],
   },
   outcome: {
-    label: "PowerCompass in beta",
+    label: "The beta",
     body: [
-      "I led four full product reviews, onboarded clients and answered technical questions directly from users. Those conversations also helped me gather new requirements.",
-      "NACL’s board now uses the dashboard to make operational decisions. An internal survey of employees and board members during user testing put satisfaction at about 95%.",
+      "I led four full product reviews, onboarded clients and answered users’ technical questions. I also gathered new requirements directly from clients as they tried the software.",
+      "An internal survey of NACL employees and board members during user testing put satisfaction at about 95%.",
     ],
   },
   screens: {
     dashboard: { title: "Core dashboard", note: "Next.js & Supabase (design screen)", src: "/concepts/pc-dashboard.webp" },
     analytics: { title: "Reporting & analytics", note: "Board view (design screen)", src: "/concepts/pc-analytics.webp" },
   },
-  pitch: "Why did fixing a sign-in bug break live updates?",
-  ask: "A debugging story from my A&A Exports project.",
+  pitch: "A bug in live updates at A&A Exports",
+  ask: "I could reproduce it every time React ran the same effect twice.",
 } as const;
 
 export const CONTACT = {
-  eyebrow: "Full-time engineering roles · Canada",
+  eyebrow: "Nanaimo, BC · Canada",
   title: "Get In Touch",
-  body: "I’m based in Nanaimo, BC, and open to remote work or relocation within Canada. If you’re hiring a junior engineer, I’d love to hear about the team and the first problem you’d want me to tackle.",
+  body: "I’m looking for a full-time software engineering role in Canada. I’m based in Nanaimo, BC, and open to relocation or remote work. The easiest way to reach me is by email.",
   sayHello: "Email Abhay",
   footer: "Designed & built by Abhay Parashar",
 } as const;
 
 export const ABOUT = [
-  "I used a CRM long before I built one. At my family’s export business in India, I’d go through client notes to figure out exactly what a buyer wanted before I could put a price and timeline in a proposal.",
-  "I went on to study computer science at Vancouver Island University. I joined Charvar while I was still in school and graduated in March 2026 with a BSc, three co-op terms and a 4.23/4.33 GPA.",
-  "I like being able to ask someone how a feature worked out for them a few weeks after I built it. I’m looking for a team where I can stay that close to users and work alongside engineers who know the product inside out.",
+  "My mother runs a manufacturing business in India. Before studying computer science, I spent two years helping her manage customer inquiries, prepare proposals and troubleshoot software for the team.",
+  "A few years later, I found myself building the kind of software I used to work with.",
+  "I graduated from Vancouver Island University in March 2026 with a BSc in Computer Science, a 4.23/4.33 GPA and three co-op terms. Outside of work, I enjoy boxing, learning languages and building small side projects.",
 ] as const;
 
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer · Full-time", period: "Jan 2024 – Present",
     bullets: [
-      "Led PowerCompass Pro from proposal through beta. Designed the database, built configurable forms and implemented role-based access across organizations.",
-      "Reviewed 200+ pull requests and handled deployments. During review, I checked database changes against the schema and the access policies for each role.",
-      "Built scheduled alerts for the app, email and Microsoft Teams. Administrators can preview who will receive a notification before enabling a rule.",
+      "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a CRM that supports multiple organizations.",
+      "Reviewed 200+ pull requests and handled deployments. Checked changes to the database schema and access policies before merging.",
+      "Built scheduled alerts for the app, email and Microsoft Teams. Administrators can preview who will receive an alert before enabling a rule.",
     ],
   },
   {
     company: "Input Logic", role: "Full Stack Developer (Co-op)", period: "May – Sep 2023",
     bullets: [
-      "Built a tool that turns SQL schemas into interactive diagrams, from the Python parser to the Next.js interface. Delivered it in one co-op term.",
-      "Django REST Framework was new to me. I used the documentation and open-source examples to build a small prototype before touching client code.",
+      "Built an interactive database diagramming tool with Next.js and Django REST Framework. Wrote the SQL parser and the rendering logic that keeps relationships visible as users move tables around.",
+      "Delivered the tool in one co-op term while contributing to other client projects with the development team.",
     ],
   },
   {
@@ -110,29 +110,29 @@ export const WORK = [
     title: "SQL diagram editor", employer: "Input Logic",
     stack: ["Next.js", "Python", "Django REST Framework"],
     label: "Input Logic · Co-op",
-    description: "A client wanted to see how tables fit together as they wrote SQL. Parsing the schema gave me the relationships. I worked out how to redraw the connections as you drag a table across the screen.",
+    description: "A client wanted to visualize a database while writing SQL. The tricky part was keeping the diagram readable as tables moved. I worked out how to recalculate the connecting lines as the user drags each table.",
     href: "",
   },
   {
     title: "Broker training portal", employer: "Canadian insurance brokerage",
     stack: ["Next.js", "Django REST", "PostgreSQL", "AWS EC2"],
     label: "Insurance · Production",
-    description: "I built a portal where insurance brokers can take a course, check their progress and manage client records. A Django REST API serves the Next.js interface, with training and client data stored in PostgreSQL.",
+    description: "Brokers can take a course, check their progress and manage client records in one portal. I built the course player and progress tracking in Next.js, with a Django REST API and PostgreSQL behind them.",
     href: "https://training-portal-pi.vercel.app",
   },
   {
     title: "Poster generator", employer: "Canadian insurance brokerage",
     stack: ["React", "Vite", "Django REST", "Docker", "nginx"],
     label: "Insurance · API integration",
-    description: "Insurance advisors needed to put their own details on branded posters. I connected a React editor to the brokerage’s existing backend through a proxy so advisors could sign in and customize a poster in their browser.",
+    description: "I built a React editor that lets insurance advisors personalize branded posters in their browser. I connected it to the brokerage’s existing backend through a proxy so advisors could sign in with their accounts.",
     href: "",
   },
 ] as const;
 
 export const TECH = ["TypeScript", "React", "Next.js", "Python", "Django", "PostgreSQL", "Playwright"] as const;
 export const NOTEWORTHY = {
-  title: "Two smaller projects",
-  note: "One for the Linux terminal, one for the web.",
+  title: "Other projects",
+  note: "A terminal game and a REST API.",
   items: [
     { title: "ASCII Adventure", description: "Used geometry and trigonometry to calculate movement and collisions in a Linux terminal game.", stack: ["C++", "Linux"] },
     { title: "Event management API", description: "Built a REST API with a custom user model and token authentication. Packaged it with Docker and set up continuous integration.", stack: ["Django REST", "PostgreSQL", "GitHub Actions"] },
@@ -140,9 +140,9 @@ export const NOTEWORTHY = {
 } as const;
 
 export const TAKES = [
-  { title: "One fix exposed another bug", body: "On an operations tool for A&A Exports, I switched to a shared Supabase client to stop competing requests from refreshing the same sign-in token. Then a live subscription started throwing an error. React Strict Mode ran the effect twice in development, which made the failure easy to reproduce." },
-  { title: "Two listeners, one channel", body: "Both runs asked for a channel named after the same table. The shared client handed back the same channel twice. The first run had already subscribed by the time the second tried to add a listener. Supabase rejects listeners added after subscription." },
-  { title: "What I changed", body: "I kept the shared client and gave each run of the effect a unique channel name. Each listener could now attach before its channel subscribed, and the token refresh fix stayed in place." },
+  { title: "The first fix", body: "I switched to a shared Supabase client in an operations tool I built for A&A Exports. That stopped two requests from trying to refresh the same token at once. Then a live subscription started throwing an error." },
+  { title: "How I reproduced it", body: "React Strict Mode ran the effect twice in development. Both runs requested a channel named after the same table, so the shared client returned the same channel twice. The second run tried to add a listener after the first had already subscribed. Supabase rejects that." },
+  { title: "The change that worked", body: "I kept the shared client and gave each run of the effect a unique channel name. Each listener could attach before its own channel subscribed, and the token refresh fix stayed in place." },
 ] as const;
 
 export const SECTIONS = {
