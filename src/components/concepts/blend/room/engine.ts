@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { EXPERIENCE } from "../../copy";
 import { STATION_IDS, type StationId } from "./stations";
 
 export interface EngineOpts {
@@ -573,12 +574,12 @@ export function createEngine(o: EngineOpts): Engine {
   {
     const g = new THREE.Group();
     add(g, at(rbox(1.5, 2.7, 1.05, C.lac, 0.06), 0, 1.35, 0));
-    const names = ["Charvar Networks", "Input Logic", "VIU Help Desk", "GDSC VIU", "A&A Exports"];
+    // Keep the five-drawer model, leaving any spare labels blank.
     for (let i = 0; i < 5; i++) {
       const d = new THREE.Group();
       add(d, rbox(1.32, 0.44, 0.08, C.lacDeep, 0.04));
       add(d, at(rbox(0.5, 0.06, 0.08, C.bone, 0.02), 0, 0.08, 0.07));
-      const l = label(names[i], 1.0, 0.17, "#1d0f1f", "#f3ece1", 46);
+      const l = label(EXPERIENCE[i]?.company ?? "", 1.0, 0.17, "#1d0f1f", "#f3ece1", 46);
       l.mesh.position.set(0, -0.1, 0.05);
       d.add(l.mesh);
       d.position.set(0, 0.32 + i * 0.5, 0.55);
