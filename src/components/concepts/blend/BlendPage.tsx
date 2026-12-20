@@ -7,7 +7,7 @@ import "./hero.css";
 import "./room.css";
 import Header from "./Header";
 import Doors from "./Doors";
-import { About, Contact, Experience, Story, Think, Work } from "./Sections";
+import { About, Contact, Story, Think, Work } from "./Sections";
 import RoomHost, { warmRoom } from "./RoomHost";
 
 export default function BlendPage({ fontClass }: { fontClass: string }) {
@@ -95,11 +95,10 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
       <Header onEnter={enter} onWarm={warmRoom} />
       <main>
         <Doors onEnter={enter} onWarm={warmRoom} />
-        <Story />
-        <About />
-        <Experience />
         <Work />
+        <Story />
         <Think />
+        <About />
         <Contact />
       </main>
       {/* the assistant stays off until its answers are updated; ChatDock is kept for then */}

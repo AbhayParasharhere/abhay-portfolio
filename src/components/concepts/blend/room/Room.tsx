@@ -393,10 +393,11 @@ export default function Room({ onExit }: { onExit: () => void }) {
       track("room_to_page", { section: href });
       onExit();
       window.setTimeout(
-        () =>
-          document
-            .querySelector(href)
-            ?.scrollIntoView({ behavior: "auto", block: "start" }),
+        () => {
+          const target = document.querySelector(href);
+          if (target instanceof HTMLDetailsElement) target.open = true;
+          target?.scrollIntoView({ behavior: "auto", block: "start" });
+        },
         620,
       );
     },
