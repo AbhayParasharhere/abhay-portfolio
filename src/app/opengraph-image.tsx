@@ -52,7 +52,7 @@ export default async function Image() {
         </h1>
 
         <p style={{ fontSize: 48, color: '#94a3b8', margin: '0 0 80px 0' }}>
-          Full-Stack Engineer based in Nanaimo
+          Software Engineer · 2026 CS Graduate
         </p>
 
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 'auto', borderTop: '2px solid rgba(255,255,255,0.1)', paddingTop: '40px', width: '100%' }}>

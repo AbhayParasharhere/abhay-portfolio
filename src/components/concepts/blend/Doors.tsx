@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { HERO, STORY } from "../copy";
+import { HERO, LINKS, STORY } from "../copy";
 import { startVarType } from "./varType";
 
 export function Glyphs({ text }: { text: string }) {
@@ -61,11 +61,11 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
             <mark>{HERO.looking}</mark>
           </p>
           <div className="bl-ctas">
-            <a className="bl-btn bl-btn--main" href="#work" tabIndex={clone ? -1 : undefined}>
+            <a className="bl-btn bl-btn--main" href="#story" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
             </a>
-            <a className="bl-btn bl-btn--quiet" href="#contact" tabIndex={clone ? -1 : undefined}>
-              {HERO.getInTouch} <span aria-hidden="true">→</span>
+            <a className="bl-btn bl-btn--quiet" href={`mailto:${LINKS.email}`} tabIndex={clone ? -1 : undefined}>
+              {HERO.getInTouch} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

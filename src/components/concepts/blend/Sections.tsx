@@ -91,8 +91,7 @@ export function Story() {
         </div>
         <div className="bl-chap-body">
           <p className="bl-rv">
-            <span className="bl-lead">About 95%</span>
-            {outcome.body[0].replace(/^About 95%\s*/, "")}
+            {outcome.body[0]}
           </p>
           <p className="bl-rv" style={d(1)}>{outcome.body[1]}</p>
         </div>
@@ -102,8 +101,8 @@ export function Story() {
         <p className="bl-pitch-t bl-rv">{STORY.pitch}</p>
         <div className="bl-pitch-ask bl-rv" style={d(1)}>
           <span>{STORY.ask}</span>
-          <a className="bl-pill bl-pill--ink" href="#contact">
-            Get in touch <span aria-hidden="true">→</span>
+          <a className="bl-pill bl-pill--ink" href="#think">
+            Read the fix <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
@@ -196,11 +195,11 @@ export function Work() {
                   ))}
                 </ul>
                 <div className="bl-links">
-                  <a className="bl-ico" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub Repository">
+                  <a className="bl-ico" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="Abhay’s GitHub profile">
                     <Github />
                   </a>
                   {live ? (
-                    <a className="bl-ico" href={p.href} target="_blank" rel="noreferrer" aria-label="Live Demo">
+                    <a className="bl-ico" href={p.href} target="_blank" rel="noreferrer" aria-label="Open training portal">
                       <ExternalLink />
                     </a>
                   ) : null}

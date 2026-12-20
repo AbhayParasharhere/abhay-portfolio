@@ -51,7 +51,7 @@ const BLURB: Record<StationId, string> = {
   alerts:
     "Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams.",
   agent:
-    "Right now I'm finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business.",
+    "For A&A Exports, I designed an operations tool where staff can review proposed changes before accepting them.",
   erd: firstSentence(WORK[0].description),
   training: firstSentence(WORK[1].description),
   poster: firstSentence(WORK[2].description),
@@ -76,7 +76,7 @@ const KIND: Record<StationId, string> = {
 const ALERT_SENTENCE =
   "Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams.";
 const AGENT_SENTENCE =
-  "Right now I'm finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business.";
+  "For A&A Exports, I designed an operations tool where staff can review proposed changes before accepting them.";
 
 function Stack({ items }: { items: readonly string[] }) {
   return (
@@ -181,11 +181,11 @@ function PanelBody({
               target="_blank"
               rel="noreferrer"
             >
-              GitHub
+              GitHub profile
             </a>
             {id === "training" && (
               <a href={work.href} target="_blank" rel="noreferrer">
-                Live Demo
+                Open training portal
               </a>
             )}
           </div>
@@ -221,7 +221,7 @@ function PanelBody({
               {CONTACT.sayHello} →
             </a>
             <a href={LINKS.github} target="_blank" rel="noreferrer">
-              GitHub
+              GitHub profile
             </a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
               LinkedIn

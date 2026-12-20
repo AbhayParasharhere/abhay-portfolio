@@ -1,24 +1,16 @@
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import CaseStudy from "@/components/CaseStudy";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import HowIThink from "@/components/HowIThink";
-import Chatbot from "@/components/Chatbot";
-import Contact from "@/components/Contact";
-import FadeIn from "@/components/FadeIn";
+import type { Metadata } from "next";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
+import BlendPage from "@/components/concepts/blend/BlendPage";
 
-export default function Home() {
-  return (
-    <main className="min-h-screen">
-      <FadeIn><Hero /></FadeIn>
-      <FadeIn delay={0.1}><About /></FadeIn>
-      <FadeIn delay={0.1}><CaseStudy /></FadeIn>
-      <FadeIn delay={0.1}><Experience /></FadeIn>
-      <FadeIn delay={0.1}><Projects /></FadeIn>
-      <FadeIn delay={0.1}><HowIThink /></FadeIn>
-      <Chatbot />
-      <Contact />
-    </main>
-  );
+const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+
+export const metadata: Metadata = {
+  title: "Abhay Parashar | Software Engineer · 2026 CS Graduate",
+  description:
+    "Nanaimo, BC · Full-stack engineer seeking a junior role in Canada. Explore a nonprofit CRM, a SQL diagram editor and a React debugging story.",
+};
+
+export default function Page() {
+  return <BlendPage fontClass={`${anybody.variable} ${hanken.variable}`} />;
 }

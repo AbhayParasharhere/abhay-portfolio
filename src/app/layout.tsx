@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
 import { Outfit, DM_Sans } from "next/font/google";
-import SiteChrome from "@/components/SiteChrome";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
@@ -14,11 +12,6 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Abhay Parashar | Full-Stack Engineer",
-  description: "Full-stack engineer out of Nanaimo. Shipping real products to real users since 2024. Open to full-time engineering roles in Canada.",
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,12 +20,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${outfit.variable} ${dmSans.variable} font-sans bg-navy text-slate-400 antialiased relative min-h-screen selection:bg-teal/30 selection:text-teal-light`}>
-        <SiteChrome />
         <Analytics />
 
-        <main className="relative z-10 flex flex-col w-full">
+        <div className="relative z-10 w-full">
           {children}
-        </main>
+        </div>
       </body>
     </html>
   );
