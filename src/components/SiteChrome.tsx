@@ -5,9 +5,11 @@ import CursorSpotlight from "@/components/CursorSpotlight";
 import SideRails from "@/components/SideRails";
 import Navigation from "@/components/Navigation";
 
-// The design concepts under /concepts bring their own header and effects.
+// The home page and the concepts bring their own header and effects, so the earlier
+// site-wide chrome only shows on any other route (there are none today).
 export default function SiteChrome() {
-  if (usePathname().startsWith("/concepts")) return null;
+  const path = usePathname();
+  if (path === "/" || path.startsWith("/concepts")) return null;
   return (
     <>
       {/* Subtle Noise Texture Overlay */}

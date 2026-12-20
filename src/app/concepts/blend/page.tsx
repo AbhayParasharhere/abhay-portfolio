@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Anybody, Hanken_Grotesk } from "next/font/google";
 import BlendPage from "@/components/concepts/blend/BlendPage";
-
-const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+import { blendFontClass } from "@/components/concepts/blend/fonts";
 
 export const metadata: Metadata = {
   title: "Abhay Parashar | Full-Stack Engineer",
@@ -12,6 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Same page as "/", kept as a non-indexed copy for side-by-side checks.
 export default function Page() {
-  return <BlendPage fontClass={`${anybody.variable} ${hanken.variable}`} />;
+  return <BlendPage fontClass={blendFontClass} />;
 }
