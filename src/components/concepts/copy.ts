@@ -9,7 +9,7 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "At Charvar Networks, I’m building a CRM for a local nonprofit. My work ranges from writing database permissions to sitting down with staff when a screen I built gets in their way.",
+  intro: "At Charvar Networks, I’m building a CRM for a local nonprofit. I write the database access rules and work directly with the staff who use the software, from onboarding to beta testing.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "Read the CRM story",
   getInTouch: "Email me",
@@ -53,7 +53,7 @@ export const STORY = {
   outcome: {
     label: "Where it stands",
     body: [
-      "NACL staff are using the beta and giving us feedback. The dashboard brings the operational reports into the CRM.",
+      "I led four full product reviews to gather feedback on PowerCompass Pro. During the beta, I worked directly with users, gathered new requirements from clients and answered their technical questions.",
       "The rebuilt screens passed the next round of testing. What started as a one-week pause became a regular step in my process. I now review the workflow with staff before building the next screen.",
     ],
   },
@@ -85,7 +85,7 @@ export const EXPERIENCE = [
     bullets: [
       "Joined Charvar during my degree and led development of PowerCompass Pro through beta. I reviewed pull requests against the database schema and checked the access policies before merging.",
       "Built configurable forms and role-based access for a CRM designed to serve multiple organizations.",
-      "Set up scheduled jobs to deliver alerts in the app, by email and through Microsoft Teams.",
+      "Onboarded clients and worked directly with beta users. I also built scheduled alerts for the app, email and Microsoft Teams.",
     ],
   },
   {
