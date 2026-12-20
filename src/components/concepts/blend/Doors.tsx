@@ -16,13 +16,21 @@ export function Glyphs({ text }: { text: string }) {
   );
 }
 
+/**
+ * Width of each word in em at a middle pose of the variable font. Only used to size the
+ * box before the script has measured anything, so the layout is already right at first paint.
+ */
+const EM: Record<string, number> = { Abhay: 3.1, "Parashar.": 5.5, "Get In": 3.6, Touch: 3.4 };
+const emOf = (w: string) => EM[w] ?? w.length * 0.62;
+
 /** Used for the hero name and the contact title. Words are lines on a phone, one row on a laptop. */
-export function VarTitle({ words, label, as: Tag = "h1" }: { words: string[]; label: string; as?: "h1" | "h2" }) {
+export function VarTitle({ words, label, as: Tag = "h1", clone }: { words: string[]; label?: string; as?: "h1" | "h2" | "div"; clone?: boolean }) {
+  const row = words.reduce((n, w) => n + emOf(w), 0) + 0.2 * (words.length - 1);
   return (
-    <Tag className="bl-name" aria-label={label}>
-      <span className="bl-nrow" data-vt-row aria-hidden="true">
+    <Tag className="bl-name" {...(clone ? { "aria-hidden": true } : { "aria-label": label })}>
+      <span className="bl-nrow" data-vt-row aria-hidden="true" style={{ "--em-row": row } as React.CSSProperties}>
         {words.map((w) => (
-          <span key={w} className="bl-nword" data-vt-word>
+          <span key={w} className="bl-nword" data-vt-word style={{ "--em": emOf(w) } as React.CSSProperties}>
             <Glyphs text={w} />
           </span>
         ))}
@@ -44,51 +52,44 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         </p>
         <div className="bl-mid">
           <p className="bl-hello">{HERO.hello}</p>
-          {clone ? (
-            <div className="bl-name" aria-hidden="true">
-              <span className="bl-nrow" data-vt-row>
-                <span className="bl-nword" data-vt-word>
-                  <Glyphs text="Abhay" />
-                </span>
-                <span className="bl-nword" data-vt-word>
-                  <Glyphs text="Parashar." />
-                </span>
-              </span>
-            </div>
-          ) : (
-            <VarTitle words={["Abhay", "Parashar."]} label={HERO.name} />
-          )}
-          {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
+          <VarTitle words={["Abhay", "Parashar."]} label={HERO.name} clone={clone} as={clone ? "div" : "h1"} />
         </div>
-        <div className="bl-foot">
-          <div>
-            <p className="bl-intro">{HERO.intro}</p>
-            <p className="bl-looking">
-              <mark>{HERO.looking}</mark>
-            </p>
-          </div>
+        {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
+        <div className="bl-copy">
+          <p className="bl-intro">{HERO.intro}</p>
+          <p className="bl-looking">
+            <mark>{HERO.looking}</mark>
+          </p>
           <div className="bl-ctas">
-            <a className="bl-pill bl-pill--ink" href="#work" tabIndex={clone ? -1 : undefined}>
+            <a className="bl-btn bl-btn--main" href="#work" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
             </a>
-            <a className="bl-pill bl-pill--ghost" href="#contact" tabIndex={clone ? -1 : undefined}>
+            <a className="bl-btn bl-btn--quiet" href="#contact" tabIndex={clone ? -1 : undefined}>
               {HERO.getInTouch} <span aria-hidden="true">→</span>
             </a>
-            <button
-              type="button"
-              className="bl-pill bl-pill--signal"
-              onClick={onEnter}
-              onPointerEnter={onWarm}
-              onFocus={onWarm}
-              tabIndex={clone ? -1 : undefined}
-              data-room-opener={clone ? undefined : "hero"}
-            >
-              <span className="bl-door-ico" aria-hidden="true" />
-              Enter the room
-            </button>
-            <span className="bl-hint">Optional 3D room. The page works without it.</span>
           </div>
         </div>
+        <button
+          type="button"
+          className="bl-3d"
+          onClick={onEnter}
+          onPointerEnter={onWarm}
+          onFocus={onWarm}
+          tabIndex={clone ? -1 : undefined}
+          data-room-opener={clone ? undefined : "hero"}
+        >
+          <span className="bl-3d-img">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/concepts/room-teaser.webp" width={1200} height={750} alt="" decoding="async" />
+          </span>
+          <span className="bl-3d-t">
+            <span className="bl-3d-h">Walk through my work in 3D</span>
+            <span className="bl-3d-s">Optional 3D room. The page works without it.</span>
+          </span>
+          <span className="bl-3d-go" aria-hidden="true">
+            →
+          </span>
+        </button>
       </div>
     </div>
   );
@@ -108,13 +109,31 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let tension = 0;
+    let lastScroll = -1e9;
     const vt = startVarType([realRef.current, leftRef.current, rightRef.current], {
       reduced,
       tension: () => tension,
+      // the name is stacked on every width here
+      rowQuery: "(min-width: 99999px)",
+      // the real hero is shown before the first scroll, the two door halves after it
+      active: (i) => (i === 0 ? stage.dataset.swap !== "1" : stage.dataset.swap === "1"),
+      paused: () => performance.now() - lastScroll < 160,
     });
 
+    // the header follows what is under it: ink on the paper hero, bone once the story shows
+    const root = section.closest<HTMLElement>(".bl");
+    const setTone = (t: "light" | "dark") => {
+      if (root && root.dataset.tone !== t) root.dataset.tone = t;
+    };
+
     if (reduced) {
-      return () => vt.destroy();
+      const onS = () => setTone(window.scrollY < window.innerHeight * 0.6 ? "light" : "dark");
+      onS();
+      window.addEventListener("scroll", onS, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", onS);
+        vt.destroy();
+      };
     }
 
     let target = 0;
@@ -131,17 +150,37 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       target = clamp(-top / Math.max(1, total));
       stage.dataset.swap = window.scrollY > 2 ? "1" : "0";
     };
+    // scroll-driven values are written straight onto the few elements that use them,
+    // so the browser never has to restyle the whole stage on every scroll frame
+    const left = leftRef.current;
+    const right = rightRef.current;
+    const shades = Array.from(stage.querySelectorAll<HTMLElement>(".bl-shade"));
+    const reveal = stage.querySelector<HTMLElement>(".bl-reveal");
+    const glow = stage.querySelector<HTMLElement>(".bl-rv-glow");
+    const dim = stage.querySelector<HTMLElement>(".bl-rv-dim");
+    const hH = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--h"));
+    const hV = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--v"));
+    const shot = stage.querySelector<HTMLElement>(".bl-reveal .bl-win img");
     const write = () => {
       const o = ease(clamp((cur - 0.07) / 0.5));
       const s = clamp((cur - 0.5) / 0.28);
       tension = o;
+      setTone(o < 0.5 ? "light" : "dark");
       if (Math.abs(o - open) > 0.0004) {
-        stage.style.setProperty("--open", o.toFixed(4));
         open = o;
+        left.style.transform = `rotateY(${(o * 122).toFixed(2)}deg)`;
+        right.style.transform = `rotateY(${(o * -122).toFixed(2)}deg)`;
+        const sh = (o * 0.95).toFixed(3);
+        shades.forEach((e) => (e.style.opacity = sh));
+        if (reveal) reveal.style.transform = `scale(${(1.12 - o * 0.12).toFixed(4)})`;
+        if (glow) glow.style.opacity = o.toFixed(3);
+        if (dim) dim.style.opacity = (0.72 * (1 - o)).toFixed(3);
       }
       if (Math.abs(s - settle) > 0.0004) {
-        stage.style.setProperty("--settle", s.toFixed(4));
         settle = s;
+        hH.forEach((e) => (e.style.transform = `scaleX(${s.toFixed(4)})`));
+        hV.forEach((e) => (e.style.transform = `scaleY(${s.toFixed(4)})`));
+        if (shot) shot.style.transform = `scale(${(1.08 - s * 0.08).toFixed(4)})`;
       }
     };
     const tick = () => {
@@ -152,6 +191,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       if (cur !== target) raf = requestAnimationFrame(tick);
     };
     const onScroll = () => {
+      lastScroll = performance.now();
       measure();
       if (!raf) raf = requestAnimationFrame(tick);
     };
@@ -174,6 +214,8 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       <div className="bl-stage" ref={stageRef} data-swap="0">
         {/* behind the doors: the first panel of the PowerCompass story */}
         <div className="bl-reveal" id="story-open">
+          <i className="bl-rv-glow" aria-hidden="true" />
+          <i className="bl-rv-dim" aria-hidden="true" />
           <div className="bl-rv-grid">
             <div className="bl-rv-cell bl-rv-cell--a">
               <p className="bl-eyebrow bl-rv-tag">{STORY.tag}</p>
@@ -212,9 +254,11 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
 
         <div className="bl-door bl-door--l" ref={leftRef}>
           <HeroFace kind="clone" onEnter={onEnter} onWarm={onWarm} />
+          <i className="bl-shade" aria-hidden="true" />
         </div>
         <div className="bl-door bl-door--r" ref={rightRef}>
           <HeroFace kind="clone" onEnter={onEnter} onWarm={onWarm} />
+          <i className="bl-shade" aria-hidden="true" />
         </div>
         <div className="bl-real" ref={realRef}>
           <HeroFace kind="real" onEnter={onEnter} onWarm={onWarm} />

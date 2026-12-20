@@ -24,13 +24,12 @@ export default function Header({ onEnter, onWarm }: { onEnter: (e: React.MouseEv
           </a>
         ))}
       </nav>
-      <div className="bl-head-r">
-        <a className="bl-pill bl-pill--ghost" href="#contact">
-          Get in touch
-        </a>
-        <button type="button" className="bl-pill bl-pill--signal" onClick={onEnter} onPointerEnter={onWarm} onFocus={onWarm} data-room-opener="header">
-          <span className="bl-door-ico" aria-hidden="true" />
-          Enter the room
+      <div className="bl-mode" role="group" aria-label="View">
+        <button type="button" className="bl-mode-b" aria-pressed="true">
+          2D
+        </button>
+        <button type="button" className="bl-mode-b bl-mode-b--3d" onClick={onEnter} onPointerEnter={onWarm} onFocus={onWarm} data-room-opener="header" aria-label="Switch to the 3D room">
+          3D
         </button>
       </div>
     </header>

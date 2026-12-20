@@ -13,6 +13,13 @@ export interface EngineOpts {
   onHover(on: boolean): void;
   onGrab(on: boolean): void;
   onAgent(done: boolean): void;
+  /** every frame: where each object's label and the player are on screen, in canvas pixels */
+  onTrack?(t: TrackInfo): void;
+}
+
+export interface TrackInfo {
+  pts: Record<StationId, { x: number; y: number }>;
+  player: { x: number; y: number; wx: number; wz: number; face: number };
 }
 
 export interface Engine {
@@ -52,7 +59,8 @@ const COLLIDERS: Rect[] = [
   { x0: 6.75, x1: 7.45, z0: -3.75, z1: -3.05 }, // mail post
 ];
 
-const STAND: Record<StationId, [number, number]> = {
+export const ROOM_BOUNDS = BOUNDS;
+export const STAND: Record<StationId, [number, number]> = {
   dashboard: [-1.4, -3.3],
   alerts: [5.0, -3.5],
   agent: [-4.6, 3.75],
@@ -62,6 +70,19 @@ const STAND: Record<StationId, [number, number]> = {
   experience: [6.4, 1.3],
   contact: [4.2, 4.7],
   about: [-6.3, -4.7],
+};
+
+/** where each object's name tag hangs in the room (x, y, z) */
+const LABEL: Record<StationId, [number, number, number]> = {
+  dashboard: [-1.4, 1.5, -4.4],
+  alerts: [5.0, 2.45, -4.7],
+  agent: [-4.6, 2.0, 2.2],
+  erd: [-7.6, 1.55, -1.2],
+  training: [-5.2, 2.35, -5.8],
+  poster: [2.2, 2.75, -5.8],
+  experience: [6.4, 2.95, -0.6],
+  contact: [4.2, 1.75, 3.4],
+  about: [-7.6, 2.5, -4.7],
 };
 
 type Toy = { mesh: THREE.Object3D; x: number; z: number; vx: number; vz: number; r: number; y: number; spin: number };
@@ -1024,6 +1045,10 @@ export function createEngine(o: EngineOpts): Engine {
     }
   };
 
+  const track: TrackInfo = {
+    pts: Object.fromEntries(STATION_IDS.map((id) => [id, { x: 0, y: 0 }])) as TrackInfo["pts"],
+    player: { x: 0, y: 0, wx: 0, wz: 0, face: 0 },
+  };
   let last = performance.now();
   let time = 0;
   let frames = 0;
@@ -1355,6 +1380,24 @@ export function createEngine(o: EngineOpts): Engine {
 
     updateCamera(dt);
     renderer.render(scene, camera);
+
+    if (o.onTrack) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      for (const id of STATION_IDS) {
+        const l = LABEL[id];
+        probe.set(l[0], l[1], l[2]).project(camera);
+        track.pts[id].x = ((probe.x + 1) / 2) * w;
+        track.pts[id].y = ((1 - probe.y) / 2) * h;
+      }
+      probe.set(player.x, 1.0, player.z).project(camera);
+      track.player.x = ((probe.x + 1) / 2) * w;
+      track.player.y = ((1 - probe.y) / 2) * h;
+      track.player.wx = player.x;
+      track.player.wz = player.z;
+      track.player.face = player.face;
+      o.onTrack(track);
+    }
   };
   // give instance colours a starting value
   for (let i = 0; i < N_CONF; i++) conf.setColorAt(i, confCols[i % confCols.length]);

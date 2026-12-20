@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./blend.css";
+import "./hero.css";
 import "./room.css";
 import Header from "./Header";
 import Doors from "./Doors";
@@ -32,6 +33,14 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
     const root = rootRef.current;
     if (!root) return;
     root.classList.add("bl-js");
+    // the hero stays hidden until the display font is in, so it never reflows on screen
+    const showHero = () => {
+      root.dataset.fonts = "1";
+    };
+    const fam = getComputedStyle(root.querySelector(".bl-nrow") ?? root).fontFamily;
+    const fontTimer = window.setTimeout(showHero, 1800);
+    const fontsReady = document.fonts ? document.fonts.load(`700 40px ${fam}`) : Promise.resolve();
+    fontsReady.then(showHero, showHero);
     const io = new IntersectionObserver(
       (entries) => {
         for (const en of entries) {
@@ -67,6 +76,7 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
       return { el, move, leave };
     });
     return () => {
+      window.clearTimeout(fontTimer);
       io.disconnect();
       root.classList.remove("bl-js");
       handlers.forEach(({ el, move, leave }) => {
@@ -77,7 +87,10 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
   }, []);
 
   return (
-    <div className={`bl ${fontClass}`} ref={rootRef}>
+    <div className={`bl ${fontClass}`} ref={rootRef} data-fonts="0" data-tone="light">
+      <noscript>
+        <style>{'.bl[data-fonts="0"] .bl-face-in{visibility:visible}'}</style>
+      </noscript>
       <Header onEnter={enter} onWarm={warmRoom} />
       <main>
         <Doors onEnter={enter} onWarm={warmRoom} />
