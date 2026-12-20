@@ -44,14 +44,14 @@ export const BUILDING = {
 export const STORY = {
   section: "PowerCompass",
   tag: "Charvar Networks · CRM in beta",
-  headline: "Why I paused development for a sprint",
+  headline: "Why I paused the build",
   lede: "The screens I’d designed made sense to me. Then I watched staff try to use them.",
-  context: "At NACL, staff support people with developmental disabilities. When they sat down to set a goal for someone, my design made them read through too much text.",
-  pause: "I put feature work on hold for a sprint and asked six staff members to walk me through their day. They wanted to spend less time in the CRM and more time with the people they support.",
-  redesign: "I replaced much of the text on the goal screen with visual indicators. Staff could pick out the information they needed at a glance.",
-  review: "I kept bringing proposed changes back to staff. Together we worked out which features could go and which parts of the interface needed simplifying.",
-  guide: "By then I knew their routines well enough to write the full software guide. I organized it around tasks staff had described to me, like setting a goal for someone in their care.",
-  retest: "The redesigned screens passed the next round of testing. We made those workflow reviews a regular part of development.",
+  context: "I’d given NACL staff too much to read while they were setting goals with the people they support.",
+  pause: "I paused feature work for a sprint. Six staff members walked me through their day.",
+  redesign: "I replaced blocks of text with visual cues so staff could spot the next step.",
+  review: "NACL staff wanted more time with the people they support and less time in the CRM. I kept bringing designs back to them, and together we cut features they didn’t need.",
+  guide: "When I wrote the user guide, I started with the tasks they’d shown me. Someone setting a goal could go straight to that task without learning the whole CRM first.",
+  retest: "The revised screens passed the next round of testing. We made workflow reviews a regular part of development.",
   evidence: {
     label: "From the build",
     items: [

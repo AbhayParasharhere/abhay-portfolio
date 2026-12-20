@@ -56,8 +56,8 @@ export function Story() {
     <div className="bl-story">
       <section className="pc-review" aria-labelledby="pc-review-title">
         <div>
-          <p className="bl-eyebrow">After the interviews</p>
-          <h3 id="pc-review-title">How six conversations shaped the user guide</h3>
+          <p className="bl-eyebrow">Back with staff</p>
+          <h3 id="pc-review-title">How staff shaped the user guide</h3>
         </div>
         <div>
           <p>{STORY.review}</p>
