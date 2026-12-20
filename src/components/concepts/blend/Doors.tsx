@@ -182,7 +182,6 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     const dim = stage.querySelector<HTMLElement>(".bl-rv-dim");
     const hH = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--h"));
     const hV = Array.from(stage.querySelectorAll<HTMLElement>(".bl-hl--v"));
-    const shot = stage.querySelector<HTMLElement>(".bl-reveal .bl-win img");
     const write = () => {
       const o = ease(clamp((cur - 0.07) / 0.5));
       const s = clamp((cur - 0.5) / 0.28);
@@ -203,7 +202,6 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
         settle = s;
         hH.forEach((e) => (e.style.transform = `scaleX(${s.toFixed(4)})`));
         hV.forEach((e) => (e.style.transform = `scaleY(${s.toFixed(4)})`));
-        if (shot) shot.style.transform = `scale(${(1.08 - s * 0.08).toFixed(4)})`;
       }
     };
     const tick = () => {
@@ -228,7 +226,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
       stage.dataset.swap = "0";
-      [left, right, reveal, shot, ...hH, ...hV].forEach((el) => el?.style.removeProperty("transform"));
+      [left, right, reveal, ...hH, ...hV].forEach((el) => el?.style.removeProperty("transform"));
       [glow, dim, ...shades].forEach((el) => el?.style.removeProperty("opacity"));
       vt.destroy();
     };
@@ -258,24 +256,17 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
             </div>
             <div className="bl-rv-cell bl-rv-cell--c">
               <p className="bl-rv-lede">{STORY.lede}</p>
+              <p className="pc-context">{STORY.context}</p>
             </div>
             <div className="bl-rv-cell bl-rv-cell--d">
-              <figure>
-                <div className="bl-win bl-win--crop">
-                  <div className="bl-win-bar">
-                    <i />
-                    <i />
-                    <i />
-                    <span>app.powercompasspro.com</span>
-                  </div>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={STORY.screens.dashboard.src} alt="PowerCompass Pro core dashboard, design mockup" width={1600} height={1040} />
-                </div>
-                <figcaption className="bl-cap">
-                  <b>{STORY.screens.dashboard.title}</b>
-                  <span>{STORY.screens.dashboard.note}</span>
-                </figcaption>
-              </figure>
+              <ol className="pc-steps">
+                {STORY.steps.map(({ when, detail }) => (
+                  <li key={when}>
+                    <span className="bl-eyebrow">{when}</span>
+                    <p>{detail}</p>
+                  </li>
+                ))}
+              </ol>
               <i className="bl-hl bl-hl--v" style={{ left: 0 }} />
             </div>
           </div>

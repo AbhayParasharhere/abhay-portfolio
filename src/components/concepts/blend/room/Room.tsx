@@ -147,7 +147,7 @@ function PanelBody({
       )}
       {id === "alerts" && (
         <>
-          <p className="bl-eyebrow">{STORY.built.label}</p>
+          <p className="bl-eyebrow">PowerCompass Pro</p>
           <h3 id="bl-panel-h">Alerts</h3>
           <p>{ALERT_SENTENCE}</p>
           <div className="bl-p-links">

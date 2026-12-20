@@ -23,131 +23,61 @@ import { VarTitle } from "./Doors";
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
-function Win({ src, alt, bar, className = "", w, h }: { src: string; alt: string; bar?: string; className?: string; w: number; h: number }) {
+/** The image opens at its native size for phone readers. */
+function Exhibit({ image }: { image: Shot }) {
   return (
-    <div className={`bl-win ${className}`}>
-      <div className="bl-win-bar">
-        <i />
-        <i />
-        <i />
-        {bar ? <span>{bar}</span> : null}
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
-    </div>
-  );
-}
-
-/** every screen says what it is, so a design mockup is never mistaken for the running product */
-function Kind({ kind }: { kind: "product" | "mockup" }) {
-  return kind === "product" ? <em className="bl-kind bl-kind--product">Product screenshot · sample data</em> : <em className="bl-kind bl-kind--mock">Design mockup</em>;
-}
-
-function Shots({ chapter }: { chapter: Shot["chapter"] }) {
-  const list = SHOTS.filter((x) => x.chapter === chapter);
-  if (!list.length) return null;
-  return (
-    <>
-      {list.map((x) => (
-        <figure className="bl-rv bl-shot" key={x.src}>
-          <Win src={x.src} alt={x.alt} w={x.w} h={x.h} />
-          <figcaption className="bl-cap">
-            <Kind kind={x.kind} />
-            <b>{x.title}</b>
-            <span>{x.note}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </>
+    <figure className="pc-exhibit">
+      <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${image.title} full size in a new tab`}>
+        <div className="bl-win">
+          <div className="bl-win-bar">
+            <i /><i /><i />
+            <span>Full size ↗</span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image.src} alt={image.alt} width={image.w} height={image.h} loading="lazy" decoding="async" />
+        </div>
+      </a>
+      <figcaption>
+        <span className="bl-eyebrow">{image.kind === "product" ? "Product screenshot · sample data" : "Design mockup"}</span>
+        {image.note}
+      </figcaption>
+    </figure>
   );
 }
 
 export function Story() {
-  const { problem, decision, built, outcome, screens, evidence } = STORY;
+  const { problem, decision, built, outcome, evidence } = STORY;
+  const chapters = [
+    { key: "problem", id: "problem", ...problem },
+    { key: "decision", id: "decision", ...decision },
+    { key: "built", id: "what-i-built", ...built },
+  ];
   return (
     <div className="bl-story">
+      {chapters.map(({ key, id, label, title, body }, i) => (
+        <section key={key} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
+          <div className="pc-narrative">
+            <p className="bl-eyebrow">0{i + 1} / {label}</p>
+            <h3 id={`pc-${id}`}>{title}</h3>
+            {body.map((line) => <p key={line}>{line}</p>)}
+          </div>
+          {SHOTS.filter((image) => image.chapter === key).map((image) => <Exhibit key={image.src} image={image} />)}
+        </section>
+      ))}
+      <section className="bl-pitch pc-ending" aria-labelledby="pc-outcome" data-section="case-study-outcome">
+        <div>
+          <p className="bl-eyebrow">{outcome.label}</p>
+          <h3 id="pc-outcome">{outcome.title}</h3>
+        </div>
+        <div>{outcome.body.map((line) => <p key={line}>{line}</p>)}</div>
+      </section>
       <section className="bl-evi" aria-label={evidence.label} data-section="case-study-evidence">
-        <p className="bl-eyebrow bl-rv">{evidence.label}</p>
+        <p className="bl-eyebrow">{evidence.label}</p>
         <ul>
-          {evidence.items.map((it, i) => (
-            <li className="bl-rv" style={d(i)} key={it.label}>
-              <b>{it.value}</b>
-              <span>{it.label}</span>
-            </li>
+          {evidence.items.map((item) => (
+            <li key={item.label}><b>{item.value}</b><span>{item.label}</span></li>
           ))}
         </ul>
-      </section>
-
-      <section className="bl-chap" aria-labelledby="ch1" data-section="case-study-problem">
-        <div className="bl-chap-lab">
-          <span className="bl-num bl-disp" aria-hidden="true">01</span>
-          <p className="bl-eyebrow" id="ch1">01 · {problem.label}</p>
-        </div>
-        <div className="bl-chap-body">
-          {problem.body.map((t, i) => (
-            <p key={i} className="bl-rv" style={d(i)}>{t}</p>
-          ))}
-          <Shots chapter="problem" />
-        </div>
-      </section>
-
-      <section className="bl-chap" aria-labelledby="ch2" data-section="case-study-decision">
-        <div className="bl-chap-lab">
-          <span className="bl-num bl-disp" aria-hidden="true">02</span>
-          <p className="bl-eyebrow" id="ch2">02 · {decision.label}</p>
-        </div>
-        <div className="bl-chap-body">
-          {decision.body.map((t, i) => (
-            <p key={i} className="bl-rv" style={d(i)}>{t}</p>
-          ))}
-          <Shots chapter="decision" />
-        </div>
-      </section>
-
-      <section className="bl-chap bl-chap--wide" aria-labelledby="ch3" data-section="case-study-what-i-built">
-        <div className="bl-chap-lab">
-          <span className="bl-num bl-disp" aria-hidden="true">03</span>
-          <p className="bl-eyebrow" id="ch3">03 · {built.label}</p>
-        </div>
-        <div className="bl-chap-body">
-          {built.body.map((t, i) => (
-            <p key={i} className="bl-rv" style={d(i)}>{t}</p>
-          ))}
-          <Shots chapter="built" />
-          <figure className="bl-rv bl-tilt-wrap">
-            <div className="bl-tilt" data-tilt>
-              <Win src={screens.analytics.src} alt="PowerCompass Pro reporting and analytics, design mockup" bar="/analytics" w={1600} h={1040} />
-            </div>
-            <figcaption className="bl-cap">
-              <Kind kind={screens.analytics.kind} />
-              <b>{screens.analytics.title}</b>
-              <span>{screens.analytics.note}</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="bl-chap" aria-labelledby="ch4" data-section="case-study-outcome">
-        <div className="bl-chap-lab">
-          <span className="bl-num bl-disp" aria-hidden="true">04</span>
-          <p className="bl-eyebrow" id="ch4">04 · {outcome.label}</p>
-        </div>
-        <div className="bl-chap-body">
-          {outcome.body.map((t, i) => (
-            <p key={i} className="bl-rv" style={d(i)}>{t}</p>
-          ))}
-          <Shots chapter="outcome" />
-        </div>
-      </section>
-
-      <section className="bl-pitch" aria-label="Closing note" data-section="case-study-closing">
-        <p className="bl-pitch-t bl-rv">{STORY.pitch}</p>
-        <div className="bl-pitch-ask bl-rv" style={d(1)}>
-          <span>{STORY.ask}</span>
-          <a className="bl-pill bl-pill--ink" href="#think">
-            Read the fix <span aria-hidden="true">→</span>
-          </a>
-        </div>
       </section>
     </div>
   );

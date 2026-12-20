@@ -46,7 +46,12 @@ export const STORY = {
   tag: "Charvar Networks · CRM in beta",
   headline: "Why I paused development for a sprint",
   lede: "The screens I’d designed made sense to me. Then I watched staff try to use them.",
-  /** A quiet row under the heading. Keep every number backed by the experience bank. */
+  context: "At NACL, a nonprofit supporting people with developmental disabilities, staff had a routine for recording their work. My screens didn’t follow that routine.",
+  steps: [
+    { when: "That week", detail: "I put new features on hold and asked six employees to walk me through a typical day." },
+    { when: "Back with staff", detail: "I rebuilt the screens around what they showed me. The revised version passed the next round of testing." },
+    { when: "What stuck", detail: "We added a workflow review so staff could catch those gaps earlier." },
+  ],
   evidence: {
     label: "From the build",
     items: [
@@ -57,32 +62,35 @@ export const STORY = {
     ],
   },
   problem: {
-    label: "The proposal",
+    label: "Staff",
+    title: "Who decides what goes on a form?",
     body: [
-      "NACL is a nonprofit that supports people with developmental disabilities. The original plan was to rebuild its existing CRM in Microsoft Power Apps.",
-      "I proposed a custom application that would let staff configure their own forms and give the board a reporting dashboard. Once the proposal was approved, I led the build at Charvar.",
+      "NACL had planned to replace its old CRM with Microsoft Power Apps. I proposed a custom system that would let staff decide what information to collect.",
+      "A daily journal needs different fields from an allergy record. I built a form editor so staff could change those fields themselves without waiting for me to ship an update.",
     ],
   },
   decision: {
-    label: "Testing with staff",
+    label: "The board",
+    title: "What was the board trying to decide?",
     body: [
-      "I put new features on hold and asked six employees to walk me through a typical day.",
-      "I redesigned the screens around those routines. They passed the next round of testing, and we made workflow reviews a regular part of development.",
+      "I took the same approach with NACL’s board. Staff had been preparing reports by hand, so I asked board members how they used them.",
+      "We worked through actual decisions together. I built a Next.js dashboard around the questions that came up. Board members now look up the figures themselves.",
     ],
   },
   built: {
-    label: "Data access and reporting",
+    label: "Permissions",
+    title: "Seeing a trend shouldn’t mean seeing every record.",
     body: [
-      "Staff used to prepare reports by hand for NACL’s board. Board members can now check those figures on a dashboard without needing access to individual records.",
-      "I built the dashboard in Next.js and used PostgreSQL row-level security in Supabase to control which records each person can access. The database enforces those rules even when a request comes from outside the app.",
-      "I wrote Playwright tests for the critical workflows.",
+      "The board needed a view across NACL. Access to an individual’s records was a separate decision.",
+      "I built a role editor and used PostgreSQL row-level security in Supabase to enforce access rules in the database. That way, the same restrictions apply even when a request skips the interface.",
     ],
   },
   outcome: {
-    label: "The beta",
+    label: "Beta feedback",
+    title: "What the board noticed",
     body: [
-      "I led four product reviews and helped clients get started. As they tried the software, I answered questions and gathered their feedback for the next release.",
-      "An internal survey of NACL employees and board members during user testing put satisfaction at about 95%.",
+      "Several board members singled out the dashboard as the biggest improvement over their old system.",
+      "Across the whole CRM, an internal survey of NACL staff and board members during testing put satisfaction at about 95%.",
     ],
   },
   /**
@@ -93,8 +101,6 @@ export const STORY = {
     dashboard: { kind: "mockup", title: "Core dashboard", note: "Design mockup", src: "/concepts/pc-dashboard.webp" },
     analytics: { kind: "mockup", title: "Reporting & analytics", note: "Board view", src: "/concepts/pc-analytics.webp" },
   },
-  pitch: "A bug in live updates at A&A Exports",
-  ask: "I could reproduce it every time React ran the same effect twice.",
 } as const;
 
 /** Screens shown beside the chapter they illustrate. `product` = real screenshot (sample data only), `mockup` = design screen. */
@@ -113,17 +119,27 @@ export const SHOTS: readonly Shot[] = [
     chapter: "problem",
     kind: "product",
     title: "Forms staff define themselves",
-    note: "The Data Forms admin screen. Sample account; organization name and logo removed.",
+    note: "Each row is a form. Staff choose the fields they need for each one.",
     src: "/concepts/pc-forms.webp",
     w: 1413,
     h: 778,
     alt: "PowerCompass Pro Data Forms admin screen listing forms such as Allergies, Daily Journal and Daily Personal Care, each with its fields",
   },
   {
+    chapter: "decision",
+    kind: "mockup",
+    title: "Board dashboard",
+    note: "The board view brings operational figures together in one place.",
+    src: STORY.screens.analytics.src,
+    w: 1600,
+    h: 1040,
+    alt: "Design mockup of the PowerCompass reporting dashboard for board members",
+  },
+  {
     chapter: "built",
     kind: "product",
     title: "Data access, set per role",
-    note: "Create, read, update and delete rights for each table. Sample account; organization name and logo removed.",
+    note: "An administrator can let a role read a table without letting it change or delete records.",
     src: "/concepts/pc-access.webp",
     w: 1413,
     h: 800,
