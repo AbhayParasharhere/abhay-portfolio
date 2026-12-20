@@ -54,6 +54,17 @@ export function Story() {
   ];
   return (
     <div className="bl-story">
+      <section className="pc-review" aria-labelledby="pc-review-title">
+        <div>
+          <p className="bl-eyebrow">After the interviews</p>
+          <h3 id="pc-review-title">How six conversations shaped the user guide</h3>
+        </div>
+        <div>
+          <p>{STORY.review}</p>
+          <p>{STORY.guide}</p>
+          <p>{STORY.retest}</p>
+        </div>
+      </section>
       {chapters.map(({ key, id, label, title, body }, i) => (
         <section key={key} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
           <div className="pc-narrative">

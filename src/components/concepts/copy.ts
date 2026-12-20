@@ -46,12 +46,12 @@ export const STORY = {
   tag: "Charvar Networks · CRM in beta",
   headline: "Why I paused development for a sprint",
   lede: "The screens I’d designed made sense to me. Then I watched staff try to use them.",
-  context: "At NACL, a nonprofit supporting people with developmental disabilities, staff had a routine for recording their work. My screens didn’t follow that routine.",
-  steps: [
-    { when: "That week", detail: "I put new features on hold and asked six employees to walk me through a typical day." },
-    { when: "Back with staff", detail: "I rebuilt the screens around what they showed me. The revised version passed the next round of testing." },
-    { when: "What stuck", detail: "We added a workflow review so staff could catch those gaps earlier." },
-  ],
+  context: "At NACL, staff support people with developmental disabilities. When they sat down to set a goal for someone, my design made them read through too much text.",
+  pause: "I put feature work on hold for a sprint and asked six staff members to walk me through their day. They wanted to spend less time in the CRM and more time with the people they support.",
+  redesign: "I replaced much of the text on the goal screen with visual indicators. Staff could pick out the information they needed at a glance.",
+  review: "I kept bringing proposed changes back to staff. Together we worked out which features could go and which parts of the interface needed simplifying.",
+  guide: "By then I knew their routines well enough to write the full software guide. I organized it around tasks staff had described to me, like setting a goal for someone in their care.",
+  retest: "The redesigned screens passed the next round of testing. We made those workflow reviews a regular part of development.",
   evidence: {
     label: "From the build",
     items: [
@@ -73,7 +73,7 @@ export const STORY = {
     label: "The board",
     title: "What was the board trying to decide?",
     body: [
-      "I took the same approach with NACL’s board. Staff had been preparing reports by hand, so I asked board members how they used them.",
+      "Staff prepared reports by hand for NACL’s board. Before designing the dashboard, I asked board members to show me how they used those reports.",
       "We worked through actual decisions together. I built a Next.js dashboard around the questions that came up. Board members now look up the figures themselves.",
     ],
   },
@@ -119,7 +119,7 @@ export const SHOTS: readonly Shot[] = [
     chapter: "problem",
     kind: "product",
     title: "Forms staff define themselves",
-    note: "Each row is a form. Staff choose the fields they need for each one.",
+    note: "Compare the Allergies and Daily Journal rows. Each lists the fields staff chose for that form.",
     src: "/concepts/pc-forms.webp",
     w: 1413,
     h: 778,

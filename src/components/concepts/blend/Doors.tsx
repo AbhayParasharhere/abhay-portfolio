@@ -259,14 +259,19 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
               <p className="pc-context">{STORY.context}</p>
             </div>
             <div className="bl-rv-cell bl-rv-cell--d">
-              <ol className="pc-steps">
-                {STORY.steps.map(({ when, detail }) => (
-                  <li key={when}>
-                    <span className="bl-eyebrow">{when}</span>
-                    <p>{detail}</p>
-                  </li>
-                ))}
-              </ol>
+              <p className="pc-pause">{STORY.pause}</p>
+              <figure className="pc-comparison">
+                <div className="pc-sketch" aria-hidden="true">
+                  <div><span>Before</span><i /><i /><i /><i /><i /></div>
+                  <div><span>After</span>
+                    <b><i /></b><b><i /></b><b><i /></b>
+                  </div>
+                </div>
+                <figcaption>
+                  <span className="bl-eyebrow">Goal setting · illustration</span>
+                  <p>{STORY.redesign}</p>
+                </figcaption>
+              </figure>
               <i className="bl-hl bl-hl--v" style={{ left: 0 }} />
             </div>
           </div>
