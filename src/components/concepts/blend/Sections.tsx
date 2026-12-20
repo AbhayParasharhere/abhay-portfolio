@@ -39,7 +39,7 @@ export function Story() {
   const { problem, decision, built, outcome, screens } = STORY;
   return (
     <div className="bl-story">
-      <section className="bl-chap" aria-labelledby="ch1">
+      <section className="bl-chap" aria-labelledby="ch1" data-section="case-study-problem">
         <div className="bl-chap-lab">
           <span className="bl-num bl-disp" aria-hidden="true">01</span>
           <p className="bl-eyebrow" id="ch1">01 · {problem.label}</p>
@@ -51,7 +51,7 @@ export function Story() {
         </div>
       </section>
 
-      <section className="bl-chap" aria-labelledby="ch2">
+      <section className="bl-chap" aria-labelledby="ch2" data-section="case-study-decision">
         <div className="bl-chap-lab">
           <span className="bl-num bl-disp" aria-hidden="true">02</span>
           <p className="bl-eyebrow" id="ch2">02 · {decision.label}</p>
@@ -63,7 +63,7 @@ export function Story() {
         </div>
       </section>
 
-      <section className="bl-chap bl-chap--wide" aria-labelledby="ch3">
+      <section className="bl-chap bl-chap--wide" aria-labelledby="ch3" data-section="case-study-what-i-built">
         <div className="bl-chap-lab">
           <span className="bl-num bl-disp" aria-hidden="true">03</span>
           <p className="bl-eyebrow" id="ch3">03 · {built.label}</p>
@@ -84,7 +84,7 @@ export function Story() {
         </div>
       </section>
 
-      <section className="bl-chap" aria-labelledby="ch4">
+      <section className="bl-chap" aria-labelledby="ch4" data-section="case-study-outcome">
         <div className="bl-chap-lab">
           <span className="bl-num bl-disp" aria-hidden="true">04</span>
           <p className="bl-eyebrow" id="ch4">04 · {outcome.label}</p>
@@ -98,7 +98,7 @@ export function Story() {
         </div>
       </section>
 
-      <section className="bl-pitch" aria-label="Closing note">
+      <section className="bl-pitch" aria-label="Closing note" data-section="case-study-closing">
         <p className="bl-pitch-t bl-rv">{STORY.pitch}</p>
         <div className="bl-pitch-ask bl-rv" style={d(1)}>
           <span>{STORY.ask}</span>

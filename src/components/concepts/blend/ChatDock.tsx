@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { CHAT, LINKS } from "../copy";
 
 const SUGGESTIONS = ["What is your strongest project?", "Tell me about the PowerCompass CRM", "Are you available for hire?"];
@@ -35,6 +36,7 @@ export default function ChatDock() {
     if (limit || busy) return;
     const text = (preset ?? input).trim();
     if (!text) return;
+    track("chat_message_sent", { suggested: preset !== undefined, turn: msgs.filter((m) => m.role === "user").length + 1 });
     const mine: Msg = { id: String(Date.now()), role: "user", content: text };
     setMsgs((m) => [...m, mine]);
     setInput("");
@@ -47,6 +49,7 @@ export default function ChatDock() {
       });
       const data = await res.json();
       if (res.status === 429) {
+        track("chat_limit_reached");
         setLimit(true);
         setMsgs((m) => [...m, { id: String(Date.now()), role: "model", content: data.message || `That's everything I can share here — reach me at ${LINKS.email}` }]);
       } else if (!res.ok) {
@@ -103,7 +106,7 @@ export default function ChatDock() {
           </form>
         </div>
       )}
-      <button type="button" className="bl-chat-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Toggle Experience Bank Chat">
+      <button type="button" className="bl-chat-btn" onClick={() => { if (!open) track("chat_opened"); setOpen((o) => !o); }} aria-expanded={open} aria-label="Toggle Experience Bank Chat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />}
         </svg>

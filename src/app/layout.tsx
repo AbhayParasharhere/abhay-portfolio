@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, DM_Sans } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${outfit.variable} ${dmSans.variable} font-sans bg-navy text-slate-400 antialiased relative min-h-screen selection:bg-teal/30 selection:text-teal-light`}>
         <SiteChrome />
+        <Analytics />
 
         <main className="relative z-10 flex flex-col w-full">
           {children}

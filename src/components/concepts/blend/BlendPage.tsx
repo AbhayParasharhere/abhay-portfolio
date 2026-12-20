@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import "./blend.css";
 import "./hero.css";
 import "./room.css";
@@ -17,6 +18,7 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
 
   const enter = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
     opener.current = e.currentTarget;
+    track("room_entered", { from: e.currentTarget.dataset.roomOpener || "other" });
     const r = e.currentTarget.getBoundingClientRect();
     setRoom({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }, []);

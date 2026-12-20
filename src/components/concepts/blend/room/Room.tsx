@@ -25,6 +25,7 @@ import {
   STATION_NAME,
   type StationId,
 } from "./stations";
+import { track } from "@/lib/analytics";
 
 /** short names for the tags that hang over each object */
 const SHORT: Record<StationId, string> = {
@@ -298,6 +299,10 @@ export default function Room({ onExit }: { onExit: () => void }) {
   useEffect(() => {
     foundRef.current = found;
   }, [found]);
+  useEffect(() => {
+    const t0 = Date.now();
+    return () => track("room_exited", { opened: foundRef.current.length, seconds: Math.round((Date.now() - t0) / 1000) });
+  }, []);
 
   const closeIntro = useCallback(() => {
     setIntro(false);
@@ -325,6 +330,7 @@ export default function Room({ onExit }: { onExit: () => void }) {
 
   const jump = useCallback(
     (href: string) => {
+      track("room_to_page", { section: href });
       onExit();
       window.setTimeout(
         () =>
@@ -401,6 +407,7 @@ export default function Room({ onExit }: { onExit: () => void }) {
         coarse: isCoarse,
         onNear: (id) => setNear(id),
         onOpen: (id) => {
+          track("room_object_opened", { object: String(id) });
           setPanel(id);
           requestAnimationFrame(() => {
             setPanelIn(true);
@@ -413,6 +420,7 @@ export default function Room({ onExit }: { onExit: () => void }) {
           setLiveFound(`${f.length} of ${STATION_IDS.length} opened`);
         },
         onAllFound: () => {
+          track("room_completed");
           window.setTimeout(() => {
             setPanel("contact");
             requestAnimationFrame(() => setPanelIn(true));
