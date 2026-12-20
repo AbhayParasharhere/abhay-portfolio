@@ -232,7 +232,7 @@ function PanelBody({
                 <b>
                   {x.role}, {x.company}
                 </b>
-                <span>{x.period}</span>
+                <span>{x.type} · {x.period}</span>
                 <ul>
                   {x.bullets.map((b) => (
                     <li key={b}>{b}</li>
