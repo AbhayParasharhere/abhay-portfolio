@@ -793,3 +793,92 @@
     left: 10px;
   }
 }
+
+/* ───────── directory menu, project panels, touch sizes ───────── */
+.bl-hud-bot.is-listing {
+  z-index: 6;
+}
+.bl-objs ul {
+  width: min(280px, calc(100vw - 28px));
+  max-height: min(70dvh, calc(100dvh - 150px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bl-objs li button {
+  min-height: 46px;
+}
+.bl-objs li.has-split {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.bl-objs-sep {
+  display: block;
+  padding: 2px 10px 4px;
+  font: 700 11px/1.2 var(--font-hanken), system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.bl-objs > button[aria-expanded="true"] {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.bl-panel .bl-p-facts {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.bl-p-facts dt {
+  margin: 0 0 2px;
+  color: var(--signal);
+  font: 700 11.5px/1.2 var(--font-hanken), system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bl-p-facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: oklch(0.955 0.02 85 / 0.92);
+}
+.bl-panel .bl-p-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--mist);
+}
+
+@media (pointer: coarse) {
+  .bl-exit,
+  .bl-help,
+  .bl-objs > button {
+    min-height: 48px;
+  }
+  .bl-panel-x {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 760px) {
+  /* the directory opens upward from the bottom row; keep it clear of the top buttons */
+  .bl-objs ul {
+    max-height: calc(100dvh - 170px);
+  }
+}
+.bl-objs ul {
+  background: oklch(0.15 0.035 335 / 0.985);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* panels: keep the label clear of the close button, and drop the name tags behind a phone panel */
+.bl-panel .bl-eyebrow {
+  padding-right: 56px;
+}
+@media (max-width: 760px) {
+  .bl-room-host.has-panel .bl-lbls {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { HERO, STORY } from "../copy";
+import { HERO, LINKS, RESUME, STORY } from "../copy";
+import { RESUME_PDF } from "@/lib/site";
 import { startVarType } from "./varType";
 
 export function Glyphs({ text }: { text: string }) {
@@ -46,10 +47,13 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
   return (
     <div className="bl-face" aria-hidden={clone || undefined}>
       <div className="bl-face-in">
-        <p className="bl-badge">
-          <span className="bl-dot" />
-          {HERO.badge}
-        </p>
+        <div className="bl-badges">
+          <p className="bl-badge">{HERO.badge}</p>
+          <p className="bl-badge bl-badge--on">
+            <span className="bl-dot" />
+            {HERO.available}
+          </p>
+        </div>
         <div className="bl-mid">
           <p className="bl-hello">{HERO.hello}</p>
           <VarTitle words={["Abhay", "Parashar."]} label={HERO.name} clone={clone} as={clone ? "div" : "h1"} />
@@ -61,12 +65,17 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
             <mark>{HERO.looking}</mark>
           </p>
           <div className="bl-ctas">
-            <a className="bl-btn bl-btn--main" href="#work" tabIndex={clone ? -1 : undefined}>
+            <a className="bl-btn bl-btn--main" href="#story" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
             </a>
-            <a className="bl-btn bl-btn--quiet" href="#contact" tabIndex={clone ? -1 : undefined}>
-              {HERO.getInTouch} <span aria-hidden="true">→</span>
+            <a className="bl-btn bl-btn--quiet" href={`mailto:${LINKS.email}`} tabIndex={clone ? -1 : undefined}>
+              {HERO.getInTouch} <span aria-hidden="true">↗</span>
             </a>
+            {RESUME_PDF ? (
+              <a className="bl-btn bl-btn--quiet" href={RESUME_PDF} download={RESUME.file} aria-label={RESUME.aria} tabIndex={clone ? -1 : undefined}>
+                {HERO.resume} <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
           </div>
         </div>
         <button
@@ -165,7 +174,8 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       const o = ease(clamp((cur - 0.07) / 0.5));
       const s = clamp((cur - 0.5) / 0.28);
       tension = o;
-      setTone(o < 0.5 ? "light" : "dark");
+      // flip as soon as the doors start to open: the dark bar reads on paper and on plum, ink on paper does not
+      setTone(o < 0.1 ? "light" : "dark");
       if (Math.abs(o - open) > 0.0004) {
         open = o;
         left.style.transform = `rotateY(${(o * 122).toFixed(2)}deg)`;
@@ -240,7 +250,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
                     <span>app.powercompasspro.com</span>
                   </div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={STORY.screens.dashboard.src} alt="PowerCompass Pro core dashboard, design screen" width={1600} height={1040} />
+                  <img src={STORY.screens.dashboard.src} alt="PowerCompass Pro core dashboard, design mockup" width={1600} height={1040} />
                 </div>
                 <figcaption className="bl-cap">
                   <b>{STORY.screens.dashboard.title}</b>

@@ -15,8 +15,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Abhay Parashar | Full-Stack Engineer",
-  description: "Full-stack engineer out of Nanaimo. Shipping real products to real users since 2024. Open to full-time engineering roles in Canada.",
+  title: "Abhay Parashar | Software Engineer · 2026 CS Graduate",
+  description:
+    "Nanaimo, BC · Full-stack engineer seeking a junior role in Canada. Explore a nonprofit CRM, a SQL diagram editor and a React debugging story.",
 };
 
 export default function RootLayout({

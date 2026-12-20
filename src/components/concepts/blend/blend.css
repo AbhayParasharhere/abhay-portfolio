@@ -1291,3 +1291,200 @@ body:has(.bl) {
   opacity: 1;
   transform: none;
 }
+
+/* ───────── PowerCompass evidence: small, quiet, backed by the record ───────── */
+.bl-evi {
+  display: grid;
+  gap: 16px;
+  padding: clamp(28px, 5vh, 56px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+.bl-evi .bl-eyebrow {
+  color: var(--mist);
+}
+.bl-evi ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+.bl-evi li {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 2px solid var(--lac);
+}
+.bl-evi b {
+  font-family: var(--font-anybody), system-ui, sans-serif;
+  font-variation-settings: "wght" 800, "wdth" 90;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1;
+  color: var(--bone);
+}
+.bl-evi span {
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--mist);
+}
+@media (min-width: 900px) {
+  .bl-evi ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* mockup vs real product screen */
+.bl-kind {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font: 700 11px/1 var(--font-hanken), system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bl-kind--mock {
+  border-style: dashed;
+  color: var(--mist);
+}
+.bl-kind--product {
+  color: var(--signal);
+}
+.bl-shot {
+  margin-top: 14px;
+}
+
+/* ───────── projects: the same five answers each time ───────── */
+.bl-facts {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  max-width: 58ch;
+}
+.bl-facts dt {
+  margin: 0 0 3px;
+  color: var(--signal);
+  font: 700 11.5px/1.2 var(--font-hanken), system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bl-facts dd {
+  margin: 0;
+  font-size: clamp(15.5px, 1.1vw, 17.5px);
+  line-height: 1.55;
+  color: oklch(0.955 0.02 85 / 0.9);
+}
+.bl-proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 22px;
+}
+.bl-proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  font-weight: 700;
+  font-size: 15px;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s,
+    color 0.2s;
+}
+.bl-proj-link:first-child {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.bl-proj-link:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-proj-link:hover {
+    transform: translateY(-2px);
+  }
+  .bl-proj-link:not(:first-child):hover {
+    background: oklch(0.955 0.02 85 / 0.12);
+  }
+}
+.bl-proj-note {
+  margin-top: 20px;
+  font-size: 14.5px;
+  color: var(--mist);
+}
+.bl-row h4 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 6px;
+}
+
+/* ───────── experience: company, role, type and dates read as four different things ───────── */
+.bl-xp-head {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.bl-xp-head .bl-xp-role {
+  margin: 0;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--bone);
+}
+.bl-xp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 2px;
+}
+.bl-xp-type {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font: 600 12.5px/1 var(--font-hanken), system-ui, sans-serif;
+  color: var(--bone);
+}
+.bl-xp-meta .bl-xp-per {
+  margin: 0;
+}
+.bl-xp-scope {
+  max-width: 60ch;
+  margin-bottom: 16px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--bone);
+}
+/* student roles stay on the page but sit a step lower */
+.bl-xp--sub {
+  margin-top: clamp(40px, 8vh, 80px);
+}
+.bl-xp--sub > .bl-eyebrow {
+  margin-bottom: 4px;
+  color: var(--mist);
+}
+.bl-xp--sub .bl-xp-item {
+  padding: 22px 0 24px;
+  border-top-color: var(--line);
+}
+.bl-xp--sub .bl-xp-co {
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.bl-xp--sub .bl-xp-head .bl-xp-role {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--mist);
+}
+.bl-xp--sub .bl-xp-list li {
+  font-size: 15px;
+  color: oklch(0.955 0.02 85 / 0.78);
+}

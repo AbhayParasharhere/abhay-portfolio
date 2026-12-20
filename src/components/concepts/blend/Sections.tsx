@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Github, ExternalLink } from "lucide-react";
 import {
   ABOUT,
   BUILDING,
@@ -9,12 +8,16 @@ import {
   EXPERIENCE,
   LINKS,
   NOTEWORTHY,
+  RESUME,
   SECTIONS,
+  SHOTS,
   STORY,
   TAKES,
   TECH,
   WORK,
+  type Shot,
 } from "../copy";
+import { RESUME_PDF } from "@/lib/site";
 import { startVarType } from "./varType";
 import { VarTitle } from "./Doors";
 
@@ -35,10 +38,46 @@ function Win({ src, alt, bar, className = "", w, h }: { src: string; alt: string
   );
 }
 
+/** every screen says what it is, so a design mockup is never mistaken for the running product */
+function Kind({ kind }: { kind: "product" | "mockup" }) {
+  return kind === "product" ? <em className="bl-kind bl-kind--product">Product screenshot · sample data</em> : <em className="bl-kind bl-kind--mock">Design mockup</em>;
+}
+
+function Shots({ chapter }: { chapter: Shot["chapter"] }) {
+  const list = SHOTS.filter((x) => x.chapter === chapter);
+  if (!list.length) return null;
+  return (
+    <>
+      {list.map((x) => (
+        <figure className="bl-rv bl-shot" key={x.src}>
+          <Win src={x.src} alt={x.alt} w={x.w} h={x.h} />
+          <figcaption className="bl-cap">
+            <Kind kind={x.kind} />
+            <b>{x.title}</b>
+            <span>{x.note}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </>
+  );
+}
+
 export function Story() {
-  const { problem, decision, built, outcome, screens } = STORY;
+  const { problem, decision, built, outcome, screens, evidence } = STORY;
   return (
     <div className="bl-story">
+      <section className="bl-evi" aria-label={evidence.label} data-section="case-study-evidence">
+        <p className="bl-eyebrow bl-rv">{evidence.label}</p>
+        <ul>
+          {evidence.items.map((it, i) => (
+            <li className="bl-rv" style={d(i)} key={it.label}>
+              <b>{it.value}</b>
+              <span>{it.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="bl-chap" aria-labelledby="ch1" data-section="case-study-problem">
         <div className="bl-chap-lab">
           <span className="bl-num bl-disp" aria-hidden="true">01</span>
@@ -48,6 +87,7 @@ export function Story() {
           {problem.body.map((t, i) => (
             <p key={i} className="bl-rv" style={d(i)}>{t}</p>
           ))}
+          <Shots chapter="problem" />
         </div>
       </section>
 
@@ -60,6 +100,7 @@ export function Story() {
           {decision.body.map((t, i) => (
             <p key={i} className="bl-rv" style={d(i)}>{t}</p>
           ))}
+          <Shots chapter="decision" />
         </div>
       </section>
 
@@ -72,11 +113,13 @@ export function Story() {
           {built.body.map((t, i) => (
             <p key={i} className="bl-rv" style={d(i)}>{t}</p>
           ))}
+          <Shots chapter="built" />
           <figure className="bl-rv bl-tilt-wrap">
             <div className="bl-tilt" data-tilt>
-              <Win src={screens.analytics.src} alt="PowerCompass Pro reporting and analytics, design screen" bar="/analytics" w={1600} h={1040} />
+              <Win src={screens.analytics.src} alt="PowerCompass Pro reporting and analytics, design mockup" bar="/analytics" w={1600} h={1040} />
             </div>
             <figcaption className="bl-cap">
+              <Kind kind={screens.analytics.kind} />
               <b>{screens.analytics.title}</b>
               <span>{screens.analytics.note}</span>
             </figcaption>
@@ -90,11 +133,10 @@ export function Story() {
           <p className="bl-eyebrow" id="ch4">04 · {outcome.label}</p>
         </div>
         <div className="bl-chap-body">
-          <p className="bl-rv">
-            <span className="bl-lead">About 95%</span>
-            {outcome.body[0].replace(/^About 95%\s*/, "")}
-          </p>
-          <p className="bl-rv" style={d(1)}>{outcome.body[1]}</p>
+          {outcome.body.map((t, i) => (
+            <p key={i} className="bl-rv" style={d(i)}>{t}</p>
+          ))}
+          <Shots chapter="outcome" />
         </div>
       </section>
 
@@ -102,8 +144,8 @@ export function Story() {
         <p className="bl-pitch-t bl-rv">{STORY.pitch}</p>
         <div className="bl-pitch-ask bl-rv" style={d(1)}>
           <span>{STORY.ask}</span>
-          <a className="bl-pill bl-pill--ink" href="#contact">
-            Get in touch <span aria-hidden="true">→</span>
+          <a className="bl-pill bl-pill--ink" href="#think">
+            Read the fix <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
@@ -170,7 +212,6 @@ export function Work() {
       <div className="bl-work">
         {WORK.map((p, i) => {
           const img = WORK_IMG[i];
-          const live = "href" in p && p.href.includes("vercel.app");
           return (
             <article className="bl-proj" key={p.title}>
               <div className="bl-proj-fig bl-rv">
@@ -189,22 +230,40 @@ export function Work() {
               <div className="bl-rv" style={d(1)}>
                 <p className="bl-eyebrow bl-proj-l">{p.label}</p>
                 <h3 className="bl-disp bl-proj-t">{p.title}</h3>
-                <p className="bl-proj-d">{p.description}</p>
+                <dl className="bl-facts">
+                  <div>
+                    <dt>The problem</dt>
+                    <dd>{p.problem}</dd>
+                  </div>
+                  <div>
+                    <dt>What I did</dt>
+                    <dd>{p.contribution}</dd>
+                  </div>
+                  <div>
+                    <dt>The hard part</dt>
+                    <dd>{p.challenge}</dd>
+                  </div>
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd>{p.outcome}</dd>
+                  </div>
+                </dl>
                 <ul className="bl-stack">
                   {p.stack.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-                <div className="bl-links">
-                  <a className="bl-ico" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub Repository">
-                    <Github />
-                  </a>
-                  {live ? (
-                    <a className="bl-ico" href={p.href} target="_blank" rel="noreferrer" aria-label="Live Demo">
-                      <ExternalLink />
-                    </a>
-                  ) : null}
-                </div>
+                {p.links.length > 0 ? (
+                  <div className="bl-proj-links">
+                    {p.links.map((l) => (
+                      <a key={l.url} className="bl-proj-link" href={l.url} target="_blank" rel="noreferrer">
+                        {l.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="bl-proj-note">{p.note}</p>
+                )}
               </div>
             </article>
           );
@@ -217,7 +276,15 @@ export function Work() {
         <ul className="bl-rows">
           {NOTEWORTHY.items.map((p) => (
             <li className="bl-row bl-rv" key={p.title}>
-              <h4>{p.title}</h4>
+              <h4>
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noreferrer">
+                    {p.title} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </h4>
               <p>{p.description}</p>
               <ul>
                 {p.stack.map((s) => (
@@ -233,26 +300,52 @@ export function Work() {
 }
 
 export function Experience() {
+  const main = EXPERIENCE.filter((x) => x.primary);
+  const student = EXPERIENCE.filter((x) => !x.primary);
   return (
     <section className="bl-sec" id="experience" aria-labelledby="xp-h">
       <div className="bl-sec-h bl-rv">
         <h2 className="bl-disp" id="xp-h">{SECTIONS.experience}</h2>
       </div>
       <div className="bl-xp">
-        {EXPERIENCE.map((x) => (
+        {main.map((x) => (
           <article className="bl-xp-item bl-rv" key={x.company}>
-            <div>
+            <div className="bl-xp-head">
               <h3 className="bl-disp bl-xp-co">{x.company}</h3>
-              <p className="bl-eyebrow bl-xp-per">{x.period}</p>
+              <p className="bl-xp-role">{x.role}</p>
+              <p className="bl-xp-meta">
+                <span className="bl-xp-type">{x.type}</span>
+                <span className="bl-eyebrow bl-xp-per">{x.period}</span>
+              </p>
             </div>
             <div>
-              <p className="bl-xp-role">{x.role}</p>
+              {x.scope ? <p className="bl-xp-scope">{x.scope}</p> : null}
               <ul className="bl-xp-list">
                 {x.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
               </ul>
             </div>
+          </article>
+        ))}
+      </div>
+      <div className="bl-xp bl-xp--sub">
+        <p className="bl-eyebrow bl-rv">Student roles and leadership</p>
+        {student.map((x) => (
+          <article className="bl-xp-item bl-rv" key={x.company}>
+            <div className="bl-xp-head">
+              <h3 className="bl-xp-co">{x.company}</h3>
+              <p className="bl-xp-role">{x.role}</p>
+              <p className="bl-xp-meta">
+                <span className="bl-xp-type">{x.type}</span>
+                <span className="bl-eyebrow bl-xp-per">{x.period}</span>
+              </p>
+            </div>
+            <ul className="bl-xp-list">
+              {x.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </article>
         ))}
       </div>
@@ -304,9 +397,14 @@ export function Contact() {
             <a href={`mailto:${LINKS.email}`} style={{ fontWeight: 600 }}>{LINKS.email}</a>
           </div>
           <div className="bl-contact-links">
-            <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub profile</a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={`mailto:${LINKS.email}`}>Email</a>
+            {RESUME_PDF ? (
+              <a href={RESUME_PDF} download={RESUME.file} aria-label={RESUME.aria}>
+                {RESUME.name} (PDF)
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

@@ -51,19 +51,31 @@
   row-gap: 1.2vh;
   grid-template-areas: "badge" "mid" "head" "card" "copy";
 }
-.bl-badge {
+.bl-badges {
   grid-area: badge;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bl-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   width: fit-content;
   height: fit-content;
-  font-size: 13.5px;
-  font-weight: 500;
-  padding: 6px 14px 6px 11px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 7px 14px 7px 12px;
   border-radius: 999px;
   border: 1px solid var(--paper-line);
-  color: var(--ink-soft);
+  color: var(--ink-hero);
+}
+/* the availability pill is the one that carries colour */
+.bl-badge--on {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 14%, var(--paper));
 }
 .bl-face .bl-dot {
   background: var(--accent);
@@ -143,9 +155,14 @@
 }
 
 .bl-face .bl-nrow {
-  --cap: min(120px, 15.5vh);
+  --cap: min(100px, 12.9vh);
   color: var(--ink-hero);
   text-shadow: none;
+}
+@media (max-width: 520px) {
+  .bl-face .bl-nrow {
+    --cap: min(78px, 9.2vh);
+  }
 }
 .bl-nword:last-child .bl-g:last-child {
   color: var(--accent);
@@ -155,7 +172,7 @@
   margin: 0;
   font-family: var(--font-anybody), system-ui, sans-serif;
   font-variation-settings: "wght" 780, "wdth" 92;
-  font-size: clamp(24px, 7.4vw, 34px);
+  font-size: clamp(27px, 8.3vw, 38px);
   line-height: 1.04;
   max-width: 18ch;
   text-wrap: balance;
@@ -215,6 +232,8 @@
 .bl-btn--quiet {
   color: var(--ink-hero);
   padding: 0 4px;
+  min-width: 44px;
+  justify-content: center;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
@@ -356,6 +375,108 @@
 .bl-mode-b:active {
   transform: scale(0.96);
 }
+@media (pointer: coarse) {
+  .bl-mode-b {
+    min-height: 40px;
+  }
+}
+
+/* ───────── compact menu (phones and small tablets) ───────── */
+.bl-menu-b {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: inherit;
+  font: 700 13.5px/1 var(--font-hanken), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s;
+}
+.bl-menu-b:active {
+  transform: scale(0.97);
+}
+.bl-menu-ico {
+  display: grid;
+  gap: 4px;
+  width: 16px;
+}
+.bl-menu-ico i {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s var(--ease);
+}
+.bl-menu-b[aria-expanded="true"] .bl-menu-ico i:nth-child(1) {
+  transform: translateY(3px) rotate(45deg);
+}
+.bl-menu-b[aria-expanded="true"] .bl-menu-ico i:nth-child(2) {
+  transform: translateY(-3px) rotate(-45deg);
+}
+.bl-sheet {
+  position: absolute;
+  top: var(--head);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 14px;
+  padding: 6px var(--pad) 20px;
+  background: var(--ink);
+  color: var(--bone);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 28px 40px -24px oklch(0.05 0.03 335 / 0.7);
+  animation: bl-sheet-in 0.2s var(--ease) both;
+}
+.bl-sheet nav {
+  display: grid;
+}
+.bl-sheet nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font: 600 19px/1.2 var(--font-hanken), system-ui, sans-serif;
+  border-bottom: 1px solid var(--line);
+}
+.bl-sheet-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  font: 700 16px/1 var(--font-hanken), system-ui, sans-serif;
+}
+@keyframes bl-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.bl[data-tone="light"] .bl-head .bl-menu-b {
+  border-color: var(--ink-hero);
+}
+.bl[data-tone="light"] .bl-sheet {
+  background: var(--paper);
+  color: var(--ink-hero);
+  border-bottom-color: var(--paper-line);
+}
+.bl[data-tone="light"] .bl-sheet nav a {
+  border-bottom-color: var(--paper-line);
+}
+.bl[data-tone="light"] .bl-sheet-mail {
+  background: var(--ink-hero);
+  color: var(--paper);
+}
 
 /*
  * The header follows what is under it: ink on paper while the light hero is
@@ -390,6 +511,23 @@
   color: var(--accent);
 }
 
+/*
+ * While the doors swing, parts of the header sit over the dark gap and parts over paper.
+ * A soft halo in the opposite tone keeps every link readable on either.
+ */
+.bl-head .bl-nav a,
+.bl-head .bl-logo {
+  text-shadow:
+    0 0 9px oklch(0.13 0.03 335 / 0.9),
+    0 0 2px oklch(0.13 0.03 335 / 0.6);
+}
+.bl[data-tone="light"] .bl-head .bl-nav a,
+.bl[data-tone="light"] .bl-head .bl-logo {
+  text-shadow:
+    0 0 9px oklch(0.96 0.02 85 / 0.95),
+    0 0 2px oklch(0.96 0.02 85 / 0.7);
+}
+
 /* ───────── wide screens ───────── */
 @media (min-width: 900px) {
   /* logo and links sit together on the left so they stay on the paper, the switch stays right */
@@ -399,7 +537,7 @@
   .bl-nav {
     margin-left: clamp(20px, 3vw, 56px);
   }
-  .bl-mode {
+  .bl-head-r {
     margin-left: auto;
   }
   .bl-face::after {
@@ -420,16 +558,16 @@
       "copy card";
   }
   .bl-face .bl-nrow {
-    --cap: clamp(110px, 18.5vh, 230px);
+    --cap: clamp(88px, 14vh, 180px);
   }
   .bl-mid {
     align-self: start;
     padding-top: 1.4vh;
   }
   .bl-headline {
-    max-width: 24ch;
-    font-size: clamp(26px, 2.9vw, 46px);
-    margin-top: 2.6vh;
+    max-width: 30ch;
+    font-size: clamp(30px, 3.3vw, 52px);
+    margin-top: 2.2vh;
   }
   .bl-intro,
   .bl-looking {
@@ -488,8 +626,8 @@
     padding-top: 0;
   }
   .bl-headline {
-    font-size: clamp(24px, 2.5vw, 36px);
-    margin-top: 1.6vh;
+    font-size: clamp(28px, 3vw, 42px);
+    margin-top: 1.4vh;
   }
   .bl-intro,
   .bl-looking {
@@ -515,7 +653,7 @@
     line-height: 1.4;
   }
   .bl-headline {
-    font-size: 23px;
+    font-size: 25px;
   }
   .bl-3d-img {
     min-height: 72px;
@@ -531,18 +669,21 @@
     padding-bottom: 2.2vh;
   }
   .bl-face .bl-nrow {
-    --cap: 14vh;
+    --cap: 11.6vh;
+  }
+  .bl-badges {
+    gap: 6px;
   }
   .bl-badge {
     font-size: 12px;
-    padding: 4px 11px 4px 9px;
+    padding: 4px 10px 4px 9px;
   }
   .bl-hello {
     font-size: 13px;
     margin-bottom: 0.4vh;
   }
   .bl-headline {
-    font-size: 21px;
+    font-size: 23px;
   }
   .bl-intro,
   .bl-looking {
@@ -568,8 +709,25 @@
     font-size: 17px;
   }
 }
+@media (max-width: 520px) and (max-height: 700px) {
+  .bl-face .bl-nrow {
+    --cap: 9.6vh;
+  }
+}
+@media (min-width: 900px) {
+  .bl-menu-b,
+  .bl-sheet {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .bl-head {
+    transition: none;
+  }
+  .bl-sheet {
+    animation: none;
+  }
+  .bl-menu-ico i {
     transition: none;
   }
 }

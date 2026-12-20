@@ -8,6 +8,7 @@ import {
   EXPERIENCE,
   HERO,
   LINKS,
+  ROOM_UI,
   SECTIONS,
   STORY,
   WORK,
@@ -31,14 +32,26 @@ import { track } from "@/lib/analytics";
 const SHORT: Record<StationId, string> = {
   dashboard: STORY.section,
   alerts: "Alerts",
-  agent: BUILDING.items[1].name,
-  erd: "ERD Tool",
-  training: "Broker Platform",
-  poster: "Poster Generator",
+  agent: "Operations tool",
+  erd: "SQL diagrams",
+  training: "Broker portal",
+  poster: "Poster generator",
   experience: SECTIONS.experience,
-  contact: CONTACT.title,
+  contact: "Contact",
   about: SECTIONS.about,
 };
+/** shorter tags for phones, so neighbouring objects do not collide */
+const SHORT_NARROW: Record<StationId, string> = {
+  ...SHORT,
+  agent: "Operations",
+  erd: "SQL diagrams",
+  training: "Broker portal",
+  poster: "Posters",
+};
+
+/** the order of the directory: projects first, then the person */
+const LIST_ORDER: StationId[] = ["dashboard", "erd", "training", "poster", "agent", "alerts", "experience", "about", "contact"];
+const LIST_SPLIT: StationId = "experience";
 
 const firstSentence = (t: string) => {
   const i = t.indexOf(". ");
@@ -51,10 +64,10 @@ const BLURB: Record<StationId, string> = {
   alerts:
     "Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams.",
   agent:
-    "Right now I'm finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business.",
-  erd: firstSentence(WORK[0].description),
-  training: firstSentence(WORK[1].description),
-  poster: firstSentence(WORK[2].description),
+    "For A&A Exports, I designed an operations tool where staff can review proposed changes before accepting them.",
+  erd: WORK[0].problem,
+  training: WORK[1].problem,
+  poster: WORK[2].problem,
   experience: `${EXPERIENCE.length} roles. Most recent: ${EXPERIENCE[0].role}, ${EXPERIENCE[0].company}.`,
   contact: firstSentence(CONTACT.body),
   about: firstSentence(ABOUT[0]),
@@ -76,7 +89,7 @@ const KIND: Record<StationId, string> = {
 const ALERT_SENTENCE =
   "Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams.";
 const AGENT_SENTENCE =
-  "Right now I'm finishing a multi-tenant CRM for a nonprofit and building an operations platform with AI agents for a live manufacturing business.";
+  "For A&A Exports, I designed an operations tool where staff can review proposed changes before accepting them.";
 
 function Stack({ items }: { items: readonly string[] }) {
   return (
@@ -172,23 +185,42 @@ function PanelBody({
         <>
           <p className="bl-eyebrow">{work.label}</p>
           <h3 id="bl-panel-h">{work.title}</h3>
-          <p>{work.description}</p>
+          <dl className="bl-p-facts">
+            <div>
+              <dt>The problem</dt>
+              <dd>{work.problem}</dd>
+            </div>
+            <div>
+              <dt>What I did</dt>
+              <dd>{work.contribution}</dd>
+            </div>
+            <div>
+              <dt>The hard part</dt>
+              <dd>{work.challenge}</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>{work.outcome}</dd>
+            </div>
+          </dl>
           <Stack items={work.stack} />
-          <div className="bl-p-links">
-            <a
-              className="is-main"
-              href={LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-            {id === "training" && (
-              <a href={work.href} target="_blank" rel="noreferrer">
-                Live Demo
-              </a>
-            )}
-          </div>
+          {work.links.length > 0 ? (
+            <div className="bl-p-links">
+              {work.links.map((l, i) => (
+                <a
+                  key={l.url}
+                  className={i === 0 ? "is-main" : undefined}
+                  href={l.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p className="bl-p-note">{work.note}</p>
+          )}
         </>
       )}
       {id === "experience" && (
@@ -221,7 +253,7 @@ function PanelBody({
               {CONTACT.sayHello} →
             </a>
             <a href={LINKS.github} target="_blank" rel="noreferrer">
-              GitHub
+              GitHub profile
             </a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
@@ -268,6 +300,10 @@ export default function Room({ onExit }: { onExit: () => void }) {
   const foundRef = useRef<StationId[]>([]);
   const nextRef = useRef<StationId | null>(null);
   const chips = useRef<Partial<Record<StationId, HTMLElement | null>>>({});
+  const chipW = useRef<Partial<Record<StationId, number>>>({});
+  const chipDirty = useRef(true);
+  const nearRef = useRef<StationId | null>(null);
+  const narrowRef = useRef(false);
   const mapPlayer = useRef<SVGGElement | null>(null);
   const arrow = useRef<HTMLElement | null>(null);
   const [status, setStatus] = useState<"boot" | "ready" | "error">("boot");
@@ -290,6 +326,30 @@ export default function Room({ onExit }: { onExit: () => void }) {
     }
   });
   const [liveFound, setLiveFound] = useState("");
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 760px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 760px)");
+    const on = () => {
+      setNarrow(mq.matches);
+      chipDirty.current = true;
+    };
+    mq.addEventListener("change", on);
+    window.addEventListener("resize", on);
+    return () => {
+      mq.removeEventListener("change", on);
+      window.removeEventListener("resize", on);
+    };
+  }, []);
+  // tag widths change when a tick appears or the text switches, so measure again
+  useEffect(() => {
+    chipDirty.current = true;
+  }, [found, near, narrow]);
+  useEffect(() => {
+    nearRef.current = near;
+  }, [near]);
+  useEffect(() => {
+    narrowRef.current = narrow;
+  }, [narrow]);
 
   useEffect(() => {
     panelOpen.current = panel;
@@ -361,11 +421,33 @@ export default function Room({ onExit }: { onExit: () => void }) {
     const onTrack = (t: TrackInfo) => {
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
-      for (const id of STATION_IDS) {
+      if (chipDirty.current) {
+        for (const id of STATION_IDS) chipW.current[id] = chips.current[id]?.offsetWidth ?? 90;
+        chipDirty.current = false;
+      }
+      // place every tag inside the screen using its own width, then push apart any that overlap
+      const TAG_H = 36;
+      const placed: { id: StationId; x: number; y: number; w: number }[] = [];
+      const order = [...STATION_IDS].sort((a, b) => {
+        const rank = (id: StationId) => (id === nearRef.current ? 0 : id === nextRef.current ? 1 : 2);
+        return rank(a) - rank(b);
+      });
+      for (const id of order) {
         const el = chips.current[id];
         if (!el) continue;
-        const x = Math.min(cw - 56, Math.max(56, t.pts[id].x));
-        const y = Math.min(ch - 150, Math.max(92, t.pts[id].y));
+        const w = (chipW.current[id] ?? 90) * (id === nearRef.current ? 1.12 : 1);
+        const half = w / 2 + 8;
+        const x = Math.min(cw - half, Math.max(half, t.pts[id].x));
+        // on phones the plan of the room sits top left, so tags beside it start below it
+        const minY = narrowRef.current && x - half < 140 ? 190 : 92;
+        let y = Math.min(ch - 150, Math.max(minY, t.pts[id].y));
+        for (let tries = 0; tries < 8; tries++) {
+          const hit = placed.find((o) => Math.abs(o.x - x) < (o.w + w) / 2 + 6 && Math.abs(o.y - y) < TAG_H);
+          if (!hit) break;
+          y = tries % 2 === 0 ? hit.y - TAG_H - 2 : hit.y + TAG_H + 2;
+          y = Math.min(ch - 150, Math.max(minY, y));
+        }
+        placed.push({ id, x, y, w });
         el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
       }
       const g = mapPlayer.current;
@@ -374,18 +456,23 @@ export default function Room({ onExit }: { onExit: () => void }) {
           "transform",
           `translate(${t.player.wx.toFixed(2)} ${t.player.wz.toFixed(2)}) rotate(${((-t.player.face * 180) / Math.PI).toFixed(0)})`,
         );
-      // nearest object that has not been opened yet, and which way it is
+      // the suggested stop: PowerCompass first, then the nearest project, contact last
       let best: StationId | null = null;
-      let bd = Infinity;
-      for (const id of STATION_IDS) {
-        if (foundRef.current.includes(id)) continue;
-        const d = Math.hypot(
-          t.player.wx - STAND[id][0],
-          t.player.wz - STAND[id][1],
-        );
-        if (d < bd) {
-          bd = d;
-          best = id;
+      if (!foundRef.current.includes(ROOM_UI.firstStop as StationId)) {
+        best = ROOM_UI.firstStop as StationId;
+      } else {
+        const rest = STATION_IDS.filter((id) => !foundRef.current.includes(id));
+        const pool = rest.length > 1 ? rest.filter((id) => id !== "contact") : rest;
+        let bd = Infinity;
+        for (const id of pool) {
+          const d = Math.hypot(
+            t.player.wx - STAND[id][0],
+            t.player.wz - STAND[id][1],
+          );
+          if (d < bd) {
+            bd = d;
+            best = id;
+          }
         }
       }
       if (best !== nextRef.current) {
@@ -523,7 +610,7 @@ export default function Room({ onExit }: { onExit: () => void }) {
                 chips.current[id] = el;
               }}
             >
-              <span className="bl-lbl-in">{SHORT[id]}</span>
+              <span className="bl-lbl-in">{(narrow ? SHORT_NARROW : SHORT)[id]}</span>
             </span>
           ))}
         </div>
@@ -594,8 +681,8 @@ export default function Room({ onExit }: { onExit: () => void }) {
       {/* what you are looking at, always on screen */}
       {status === "ready" && (
         <div
-          className={`bl-ctx ${panel ? "is-off" : ""}`}
-          aria-hidden={panel ? true : undefined}
+          className={`bl-ctx ${panel || list ? "is-off" : ""}`}
+          aria-hidden={panel || list ? true : undefined}
         >
           {near ? (
             <>
@@ -626,11 +713,11 @@ export default function Room({ onExit }: { onExit: () => void }) {
                   →
                 </span>
                 <span className="bl-ctx-nt">
-                  <span>Next: {SHORT[next]}</span>
+                  <span>{found.length === 0 ? "Start here" : "Next"}: {SHORT[next]}</span>
                   <small>Walk there</small>
                 </span>
               </button>
-              <p className="bl-ctx-hint">{controls}</p>
+              {found.length === 0 ? <p className="bl-ctx-hint">{controls}</p> : null}
             </>
           ) : found.length >= STATION_IDS.length ? (
             <p className="bl-ctx-p">You have opened all nine.</p>
@@ -639,19 +726,21 @@ export default function Room({ onExit }: { onExit: () => void }) {
       )}
 
       {status === "ready" && (
-        <div className="bl-hud-bot">
+        <div className={`bl-hud-bot ${list ? "is-listing" : ""}`}>
           <div className="bl-objs">
             <button
               type="button"
               onClick={() => setList((v) => !v)}
               aria-expanded={list}
+              aria-controls="bl-dir"
             >
-              Objects
+              {ROOM_UI.directory}
             </button>
             {list && (
-              <ul>
-                {STATION_IDS.map((id) => (
-                  <li key={id}>
+              <ul id="bl-dir">
+                {LIST_ORDER.map((id) => (
+                  <li key={id} className={id === LIST_SPLIT ? "has-split" : undefined}>
+                    {id === LIST_SPLIT ? <span className="bl-objs-sep">About me</span> : null}
                     <button type="button" onClick={() => goTo(id)}>
                       <i className={found.includes(id) ? "on" : ""} />
                       {STATION_NAME[id]}
@@ -680,8 +769,8 @@ export default function Room({ onExit }: { onExit: () => void }) {
         >
           <h2 id="bl-intro-h">Walk through my work in 3D</h2>
           <p>
-            A small room with nine objects, one for each part of my work. Walk
-            up to a glowing ring and read about it.
+            Nine objects, one for each part of my work. Walk up to one, or pick
+            from the list.
           </p>
           <dl>
             {coarse ? (
@@ -713,8 +802,7 @@ export default function Room({ onExit }: { onExit: () => void }) {
             )}
           </dl>
           <p className="bl-intro-note">
-            Objects tagged Illustration are demos of how a product works, not
-            real data.
+            Anything tagged Illustration is a demo, not real data.
           </p>
           <button
             type="button"

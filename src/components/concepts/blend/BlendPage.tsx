@@ -8,7 +8,6 @@ import "./room.css";
 import Header from "./Header";
 import Doors from "./Doors";
 import { About, Contact, Experience, Story, Think, Work } from "./Sections";
-import ChatDock from "./ChatDock";
 import RoomHost, { warmRoom } from "./RoomHost";
 
 export default function BlendPage({ fontClass }: { fontClass: string }) {
@@ -98,12 +97,12 @@ export default function BlendPage({ fontClass }: { fontClass: string }) {
         <Doors onEnter={enter} onWarm={warmRoom} />
         <Story />
         <About />
-        <Work />
         <Experience />
+        <Work />
         <Think />
         <Contact />
       </main>
-      <ChatDock />
+      {/* the assistant stays off until its answers are updated; ChatDock is kept for then */}
       {room && <RoomHost origin={room} onExit={exit} />}
     </div>
   );
