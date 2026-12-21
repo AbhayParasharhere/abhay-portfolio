@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { HERO, LINKS, RESUME, STORY } from "../copy";
+import { EXPERIENCE, HERO, LINKS, RESUME } from "../copy";
 import { RESUME_PDF } from "@/lib/site";
 import { startVarType } from "./varType";
 
@@ -63,7 +63,7 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
           <p className="bl-hook">{HERO.hook}</p>
           <p className="bl-intro">{HERO.intro}</p>
           <div className="bl-ctas">
-            <a className="bl-btn bl-btn--main" href="#story" tabIndex={clone ? -1 : undefined}>
+            <a className="bl-btn bl-btn--main" href="#experience" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
             </a>
             <a className="bl-btn bl-btn--quiet" href={`mailto:${LINKS.email}`} tabIndex={clone ? -1 : undefined}>
@@ -112,49 +112,6 @@ function watchLayout(onChange: () => void) {
 const isStatic = () => window.matchMedia(staticQuery).matches;
 const serverLayout = () => true;
 
-/** An illustrative goal, kept independent of any client data or private product UI. */
-function GoalExample() {
-  return (
-    <figure className="pc-example">
-      <div className="pc-board">
-        <div className="pc-sheet">
-          <div className="pc-mode">
-            <span>Sample goal</span>
-            <div role="radiogroup" aria-label="Compare goal layouts">
-              <label><input type="radio" name="pc-layout" value="before" />Before</label>
-              <label><input type="radio" name="pc-layout" value="after" defaultChecked />After</label>
-            </div>
-          </div>
-          <div className="pc-goal">
-            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <rect x="5" y="3" width="22" height="23" rx="5" />
-              <path d="M5 16h22M5 8h22M9 26v3m14-3v3M13 21h6" />
-              <circle cx="9" cy="21" r="1" /><circle cx="23" cy="21" r="1" />
-            </svg>
-            <strong>Take the bus to work</strong>
-          </div>
-          <div className="pc-views">
-            <p className="pc-before">Two of the three steps for this goal are complete. The person has chosen a bus route and found the nearest stop. The remaining step is to ride the route independently.</p>
-            <div className="pc-after">
-              <div className="pc-meter"><i /><i /><i /><span>2 of 3 complete</span></div>
-              <ol>
-                {["Choose a bus route", "Find the nearest stop", "Ride independently"].map((text, i) => (
-                  <li key={text}>
-                    <span aria-hidden="true">{i === 2 ? "→" : "✓"}</span>
-                    <span className="sr-only">{i === 2 ? "Next" : "Complete"} </span>{text}
-                    {i === 2 && <b>Next</b>}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-      <figcaption><span>Illustration</span> {STORY.redesign}</figcaption>
-    </figure>
-  );
-}
-
 export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEvent<HTMLButtonElement>) => void; onWarm: () => void }) {
   const reduced = useSyncExternalStore(watchLayout, isStatic, serverLayout);
   const sectionRef = useRef<HTMLElement>(null);
@@ -181,7 +138,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
       paused: () => performance.now() - lastScroll < 160,
     });
 
-    // the header follows what is under it: ink on the paper hero, bone once the story shows
+    // the header follows what is under it: ink on the paper hero, bone once experience shows
     const root = section.closest<HTMLElement>(".bl");
     const setTone = (t: "light" | "dark") => {
       if (root && root.dataset.tone !== t) root.dataset.tone = t;
@@ -223,7 +180,7 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
     const glow = stage.querySelector<HTMLElement>(".bl-rv-glow");
     const dim = stage.querySelector<HTMLElement>(".bl-rv-dim");
     const write = () => {
-      const o = ease(clamp((cur - 0.07) / 0.5));
+      const o = ease(clamp((cur - 0.025) / 0.78));
       tension = o;
       // flip as soon as the doors start to open: the dark bar reads on paper and on plum, ink on paper does not
       setTone(o < 0.1 ? "light" : "dark");
@@ -268,25 +225,37 @@ export default function Doors({ onEnter, onWarm }: { onEnter: (e: React.MouseEve
 
   return (
     <section className="bl-doors" ref={sectionRef} id="top" aria-label="Introduction">
-      <span id="story" aria-hidden="true" />
+      <span id="experience" aria-hidden="true" />
       <div className="bl-stage" ref={stageRef} data-swap="0">
         <div className="bl-real" ref={realRef}>
           <HeroFace kind="real" onEnter={onEnter} onWarm={onWarm} />
         </div>
-        {/* behind the doors: the first panel of the PowerCompass story */}
-        <div className="bl-reveal" id="story-open">
+        {/* behind the doors: a quick read of both engineering roles */}
+        <div className="bl-reveal">
           <i className="bl-rv-glow" aria-hidden="true" />
           <i className="bl-rv-dim" aria-hidden="true" />
-          <div className="pc-scene">
-            <div className="pc-copy">
-              <p className="bl-eyebrow">{STORY.section} Pro · {STORY.tag}</p>
-              <h2 className="bl-disp">{STORY.headline}<span>.</span></h2>
-              <p>{STORY.lede}</p>
-              <p>{STORY.context}</p>
-              <p>{STORY.pause}</p>
-            </div>
-            <GoalExample />
-          </div>
+          <section className="xp-brief" aria-labelledby="xp-h">
+            <h2 id="xp-h" className="bl-disp">Experience<span>.</span></h2>
+            {EXPERIENCE.filter(x => x.primary).map((x, i) => (
+              <article key={x.company}>
+                <div>
+                  <p className="bl-eyebrow">{x.period} · {x.type}</p>
+                  <h3>{x.company}</h3>
+                  <p>{x.role}</p>
+                </div>
+                <div>
+                  <p>{x.scope}</p>
+                  <a href={i === 0 ? "#story" : "#work"}
+                    onFocus={() => {
+                      if (!reduced && stageRef.current?.dataset.swap === "0")
+                        document.getElementById("experience")?.scrollIntoView();
+                    }}>
+                    {i === 0 ? "Read the PowerCompass case study" : "See the SQL editor"} <span aria-hidden="true">↘</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </section>
         </div>
 
         <div className="bl-door bl-door--l" ref={leftRef}>

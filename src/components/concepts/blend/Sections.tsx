@@ -45,7 +45,61 @@ function Exhibit({ image }: { image: Shot }) {
   );
 }
 
+/** An illustrative goal, kept independent of any client data or private product UI. */
+function GoalExample() {
+  return (
+    <figure className="pc-example">
+      <div className="pc-board">
+        <div className="pc-sheet">
+          <div className="pc-mode">
+            <span>Sample goal</span>
+            <div role="radiogroup" aria-label="Compare goal layouts">
+              <label><input type="radio" name="pc-layout" value="before" />Before</label>
+              <label><input type="radio" name="pc-layout" value="after" defaultChecked />After</label>
+            </div>
+          </div>
+          <div className="pc-goal">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <rect x="5" y="3" width="22" height="23" rx="5" />
+              <path d="M5 16h22M5 8h22M9 26v3m14-3v3M13 21h6" />
+              <circle cx="9" cy="21" r="1" /><circle cx="23" cy="21" r="1" />
+            </svg>
+            <strong>Take the bus to work</strong>
+          </div>
+          <div className="pc-views">
+            <p className="pc-before">Two of the three steps for this goal are complete. The person has chosen a bus route and found the nearest stop. The remaining step is to ride the route independently.</p>
+            <div className="pc-after">
+              <div className="pc-meter"><i /><i /><i /><span>2 of 3 complete</span></div>
+              <ol>
+                {["Choose a bus route", "Find the nearest stop", "Ride independently"].map((text, i) => (
+                  <li key={text}>
+                    <span aria-hidden="true">{i === 2 ? "→" : "✓"}</span>
+                    <span className="sr-only">{i === 2 ? "Next" : "Complete"} </span>{text}
+                    {i === 2 && <b>Next</b>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span>Illustration</span> {STORY.redesign}</figcaption>
+    </figure>
+  );
+}
+
 export function Story() {
+  const details = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const reveal = () => {
+      if (location.hash !== "#story" || !details.current) return;
+      details.current.open = true;
+      details.current.scrollIntoView({ block: "start" });
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   const { problem, decision, built, outcome, evidence } = STORY;
   const chapters = [
     { key: "problem", id: "problem", ...problem },
@@ -53,7 +107,28 @@ export function Story() {
     { key: "built", id: "what-i-built", ...built },
   ];
   return (
-    <div className="bl-story">
+    <details id="story" ref={details} className="bl-story" onToggle={e => {
+      if (!e.currentTarget.open && location.hash === "#story")
+        history.replaceState(history.state, "", location.pathname + location.search);
+    }}>
+      <summary>
+        <span><span className="bl-eyebrow">Case study · PowerCompass Pro</span>
+          <strong>How six staff interviews changed the CRM I built</strong>
+        </span>
+        <span aria-hidden="true">+</span>
+      </summary>
+      <div className="pc-opening">
+          <div className="pc-scene">
+            <div className="pc-copy">
+              <p className="bl-eyebrow">{STORY.section} Pro · {STORY.tag}</p>
+              <h2 className="bl-disp">{STORY.headline}<span>.</span></h2>
+              <p>{STORY.lede}</p>
+              <p>{STORY.context}</p>
+              <p>{STORY.pause}</p>
+            </div>
+            <GoalExample />
+          </div>
+      </div>
       <section className="pc-review" aria-labelledby="pc-review-title">
         <div>
           <p className="bl-eyebrow">Back with staff</p>
@@ -90,7 +165,15 @@ export function Story() {
           ))}
         </ul>
       </section>
-    </div>
+      <a className="case-close" href="#story" onClick={e => {
+        e.preventDefault();
+        const panel = details.current;
+        if (!panel) return;
+        panel.open = false;
+        panel.querySelector("summary")?.focus({ preventScroll: true });
+        panel.scrollIntoView();
+      }}>Close case study ↑</a>
+    </details>
   );
 }
 
@@ -133,6 +216,26 @@ export function About() {
             ))}
           </ul>
         </div>
+      </div>
+      <div className="bl-xp bl-xp--sub">
+        <p className="bl-eyebrow bl-rv">Student roles and leadership</p>
+        {EXPERIENCE.filter(x => !x.primary).map((x) => (
+          <article className="bl-xp-item bl-rv" key={x.company}>
+            <div className="bl-xp-head">
+              <h3 className="bl-xp-co">{x.company}</h3>
+              <p className="bl-xp-role">{x.role}</p>
+              <p className="bl-xp-meta">
+                <span className="bl-xp-type">{x.type}</span>
+                <span className="bl-eyebrow bl-xp-per">{x.period}</span>
+              </p>
+            </div>
+            <ul className="bl-xp-list">
+              {x.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -235,60 +338,6 @@ export function Work() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function Experience() {
-  const main = EXPERIENCE.filter((x) => x.primary);
-  const student = EXPERIENCE.filter((x) => !x.primary);
-  return (
-    <section className="bl-sec" id="experience" aria-labelledby="xp-h">
-      <div className="bl-sec-h bl-rv">
-        <h2 className="bl-disp" id="xp-h">{SECTIONS.experience}</h2>
-      </div>
-      <div className="bl-xp">
-        {main.map((x) => (
-          <article className="bl-xp-item bl-rv" key={x.company}>
-            <div className="bl-xp-head">
-              <h3 className="bl-disp bl-xp-co">{x.company}</h3>
-              <p className="bl-xp-role">{x.role}</p>
-              <p className="bl-xp-meta">
-                <span className="bl-xp-type">{x.type}</span>
-                <span className="bl-eyebrow bl-xp-per">{x.period}</span>
-              </p>
-            </div>
-            <div>
-              {x.scope ? <p className="bl-xp-scope">{x.scope}</p> : null}
-              <ul className="bl-xp-list">
-                {x.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div className="bl-xp bl-xp--sub">
-        <p className="bl-eyebrow bl-rv">Student roles and leadership</p>
-        {student.map((x) => (
-          <article className="bl-xp-item bl-rv" key={x.company}>
-            <div className="bl-xp-head">
-              <h3 className="bl-xp-co">{x.company}</h3>
-              <p className="bl-xp-role">{x.role}</p>
-              <p className="bl-xp-meta">
-                <span className="bl-xp-type">{x.type}</span>
-                <span className="bl-eyebrow bl-xp-per">{x.period}</span>
-              </p>
-            </div>
-            <ul className="bl-xp-list">
-              {x.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
       </div>
     </section>
   );

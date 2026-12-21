@@ -12,9 +12,9 @@ export const HERO = {
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
   hook: "Before I wrote software for businesses, I helped run one.",
-  intro: "At Charvar Networks, I proposed and led development of PowerCompass Pro, a multi-tenant CRM now in beta. I work directly with our clients, from understanding how they operate to building the features they need.",
+  intro: "I build web apps with TypeScript, Python and PostgreSQL. My work ranges from a SQL diagram editor to a CRM I took from proposal to beta with the staff who use it.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "See how I built it",
+  seeWork: "View experience",
   getInTouch: "Email me",
   resume: "Résumé (PDF)",
 } as const;
@@ -23,7 +23,7 @@ export const HERO = {
 export const NAV = [
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#work" },
-  { name: "CRM case study", href: "#story" },
+  { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ] as const;
 
@@ -165,7 +165,7 @@ export const ABOUT = [
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "Lead developer on PowerCompass Pro, from database design and code review to production deployments and client onboarding.",
+    scope: "I designed the database and built configurable forms, permissions and reports for PowerCompass Pro. I’ve reviewed 200+ pull requests and handle production releases.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
@@ -174,7 +174,7 @@ export const EXPERIENCE = [
   },
   {
     company: "Input Logic", role: "Full Stack Developer", type: "Co-op", period: "May – Sep 2023", primary: true,
-    scope: "Co-op placement at a software company of 30+ people.",
+    scope: "I wrote a Python parser that turns SQL into an interactive diagram. In Next.js, I built the logic that keeps tables connected as you drag them.",
     bullets: [
       "Built an interactive database diagramming tool with Next.js and Django REST Framework. Wrote the SQL parser and the rendering logic that keeps relationships visible as users move tables around.",
       "Delivered the tool in one co-op term while contributing to other client projects with the development team.",
@@ -204,7 +204,7 @@ export const WORK = [
     problem: "A client wanted to visualize a database while writing SQL.",
     contribution: "I built the parser in Python and the interactive diagram in Next.js, in one co-op term.",
     challenge: "Keeping the diagram readable as tables moved. I worked out how to recalculate the connecting lines as the user drags each table.",
-    outcome: "An estimated 20% faster project setup, with about 90% user satisfaction (both estimates).",
+    outcome: "Delivered in one co-op term alongside other client work.",
     links: [],
     note: "Client work. The code is private.",
     href: "",

@@ -207,11 +207,11 @@ body:has(.bl) {
 /* ───────── doors (hero → PowerCompass) ───────── */
 .bl-doors {
   position: relative;
-  height: 300vh;
+  height: 205vh;
 }
-.bl-doors > #story {
+.bl-doors > #experience {
   position: absolute;
-  top: 172vh;
+  top: 103vh;
   width: 1px;
   height: 1px;
 }
@@ -1052,7 +1052,7 @@ body:has(.bl) {
   .bl-stage {
     display: contents;
   }
-  .bl-doors > #story {
+  .bl-doors > #experience {
     position: static;
     order: 1;
     height: 0;
@@ -1436,4 +1436,51 @@ body:has(.bl) {
   .pc-mode > span { max-width: 55px; }
   .pc-after b { display: none; }
   .pc-mode label { padding-inline: 9px; }
+}
+
+/* Engineering experience behind the opening doors */
+.xp-brief { position: relative; max-width: 1460px; width: 100%; margin: auto; }
+.xp-brief h2 { font-size: min(9vw, 14vh); margin-bottom: 4vh; }
+.xp-brief h2 span { color: var(--lac); }
+.xp-brief article {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5vw;
+  border-top: 1px solid var(--line-strong);
+  padding-block: min(3.4vh, 46px);
+  font-size: clamp(16px, min(1.55vw, 2.45vh), 24px);
+  line-height: 1.42;
+}
+.xp-brief h3 { font-size: 1.7em; letter-spacing: -.04em; margin: .24em 0 .08em; line-height: 1.1; }
+.xp-brief .bl-eyebrow { color: var(--signal); font-size: clamp(11px, .95vw, 14px); }
+.xp-brief article > div:first-child > p:last-child { color: var(--mist); }
+.xp-brief a, .bl-story .case-close {
+  display: inline-flex; align-items: center; gap: .55em; min-height: 44px;
+  font-weight: 700; color: var(--signal); font-size: .94em;
+  text-decoration: underline; text-underline-offset: .24em;
+}
+.xp-brief a { margin-top: .3em; }
+.bl-story { scroll-margin-top: var(--head); }
+.bl-story summary {
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(26px,4vw,64px) var(--pad); gap: 18px;
+  background: var(--plum); border-block: 1px solid var(--line);
+}
+.bl-story summary::-webkit-details-marker { display: none; }
+.bl-story summary .bl-eyebrow, .bl-story summary > span:last-child { color: var(--signal); }
+.bl-story summary strong { display: block; margin-top: 8px; font-size: clamp(23px, 3vw, 48px); line-height: 1.13; letter-spacing: -.035em; }
+.bl-story summary > span:last-child { font-size: 40px; line-height: 1; }
+.bl-story[open] summary > span:last-child { transform: rotate(45deg); }
+.pc-opening { padding: clamp(36px,6vw,92px) var(--pad); }
+.bl-story .case-close { margin: 20px var(--pad); }
+@media (max-width: 899px), (max-height: 550px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .xp-brief h2 { font-size: clamp(44px, 10vw, 90px); margin-bottom: 26px; }
+  .xp-brief article { padding-block: 22px 12px; font-size: 17px; }
+  .bl .bl-reveal { padding-bottom: 0; }
+  .bl #work { padding-top: 36px; scroll-margin-top: var(--head); }
+}
+@media (max-width: 720px) {
+  .xp-brief article { grid-template-columns: 1fr; gap: 12px; }
+  .xp-brief h3 { font-size: 27px; }
+  .xp-brief a { font-size: 16px; }
 }
