@@ -765,7 +765,7 @@
   .bl-btn--main { padding-inline: 13px; }
 }
 
-.bl #board-dashboard { scroll-margin-top: var(--head); }
+.bl #board-dashboard, .bl #form-editor { scroll-margin-top: var(--head); }
 
 .bl .bl-face .bl-intro {
   color: var(--ink-hero);

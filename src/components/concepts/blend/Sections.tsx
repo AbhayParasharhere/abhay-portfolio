@@ -94,8 +94,8 @@ export function Story() {
     const reveal = () => {
       const panel = details.current;
       if (!panel) return;
-      const target = location.hash === "#board-dashboard"
-        ? panel.querySelector("#board-dashboard")
+      const target = ["#board-dashboard", "#form-editor"].includes(location.hash)
+        ? panel.querySelector(location.hash)
         : location.hash === "#story" ? panel : null;
       if (!target) return;
       panel.open = true;
@@ -113,7 +113,7 @@ export function Story() {
   ];
   return (
     <details id="story" ref={details} className="bl-story" onToggle={e => {
-      if (!e.currentTarget.open && ["#story", "#board-dashboard"].includes(location.hash))
+      if (!e.currentTarget.open && ["#story", "#board-dashboard", "#form-editor"].includes(location.hash))
         history.replaceState(history.state, "", location.pathname + location.search);
     }}>
       <summary>
@@ -146,7 +146,7 @@ export function Story() {
         </div>
       </section>
       {chapters.map(({ key, id, label, title, body }, i) => (
-        <section key={key} id={key === "decision" ? "board-dashboard" : undefined} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
+        <section key={key} id={key === "decision" ? "board-dashboard" : key === "problem" ? "form-editor" : undefined} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
           <div className="pc-narrative">
             <p className="bl-eyebrow">0{i + 1} / {label}</p>
             <h3 id={`pc-${id}`}>{title}</h3>

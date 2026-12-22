@@ -11,14 +11,14 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "I took a nonprofit’s CRM from proposal to beta. I work directly with staff to decide which features are worth building.",
+  intro: "I like working directly with clients. Once they show me what slows them down, I build a first version and test it with them.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "See my experience",
   getInTouch: "Email me",
   examples: [
-    { title: "What six staff interviews changed", detail: "PowerCompass Pro · Product design", href: "#story" },
-    { title: "How I turned SQL into a diagram", detail: "Input Logic · Python and Next.js", href: "#sql-editor" },
-    { title: "The fix that broke live updates", detail: "A&A Exports · React and Supabase", href: "#think" },
+    { title: "Forms staff can change without a developer", detail: "PowerCompass Pro · Form editor", href: "#form-editor" },
+    { title: "Turning SQL into interactive diagrams", detail: "Input Logic · Python and Next.js", href: "#sql-editor" },
+    { title: "Fixing a bug that stopped live updates", detail: "A&A Exports · React and Supabase", href: "#think" },
   ],
   resume: "Résumé (PDF)",
 } as const;
@@ -67,7 +67,7 @@ export const STORY = {
   },
   problem: {
     label: "Staff",
-    title: "Who decides what goes on a form?",
+    title: "Staff can change the forms themselves.",
     body: [
       "NACL had planned to replace its old CRM with Microsoft Power Apps. I proposed a custom system that would let staff decide what information to collect.",
       "A daily journal needs different fields from an allergy record. I built a form editor so staff could change those fields themselves without waiting for me to ship an update.",
@@ -168,7 +168,7 @@ export const ABOUT = [
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "I designed the database and permissions for PowerCompass Pro, now in beta. I’ve reviewed 200+ pull requests and handle production releases.",
+    scope: "I proposed PowerCompass Pro and led development through beta. I designed the database and permissions. I’ve reviewed 200+ pull requests and handle production releases.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
