@@ -6,15 +6,20 @@ export const LINKS = {
 
 export const HERO = {
   /** Two short status pills: who he is, and what he wants. */
-  badge: "2026 CS graduate · Nanaimo, BC",
-  available: "Open to junior roles · Canada",
+  badge: "Nanaimo, BC · 2026 CS grad",
+  available: "Open to junior roles in Canada",
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "I’m building the CRM I pitched to a nonprofit. Their staff test it with me and help decide what changes next.",
+  intro: "I took a nonprofit’s CRM from proposal to beta. I work directly with staff to decide which features are worth building.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "Experience",
+  seeWork: "See my experience",
   getInTouch: "Email me",
+  examples: [
+    { title: "What six staff interviews changed", detail: "PowerCompass Pro · Product design", href: "#story" },
+    { title: "How I turned SQL into a diagram", detail: "Input Logic · Python and Next.js", href: "#sql-editor" },
+    { title: "The fix that broke live updates", detail: "A&A Exports · React and Supabase", href: "#think" },
+  ],
   resume: "Résumé (PDF)",
 } as const;
 

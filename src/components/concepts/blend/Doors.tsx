@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { EXPERIENCE, HERO, LINKS, RESUME, WORK } from "../copy";
+import { EXPERIENCE, HERO, LINKS, RESUME } from "../copy";
 import { RESUME_PDF } from "@/lib/site";
 import { startVarType } from "./varType";
 
@@ -78,13 +78,11 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         <div className="bl-sampler">
           <nav className="bl-selected" aria-label="Selected work">
             <p className="bl-eyebrow">Selected work</p>
-            {[
-              ["PowerCompass Pro", "Case study", "#story"],
-              [WORK[0].title, "Developer tool", "#" + WORK[0].id],
-              [WORK[1].title, "Production", "#" + WORK[1].id],
-            ].map(([name, label, href]) => (
+            {HERO.examples.map(({ title, detail, href }) => (
               <a key={href} href={href} tabIndex={clone ? -1 : undefined}>
-                <strong>{name}</strong><span>{label}</span><i aria-hidden="true">↘</i>
+                <strong>{title}</strong>
+                <span>{detail}</span>
+                <i aria-hidden="true">↘</i>
               </a>
             ))}
           </nav>
@@ -102,7 +100,7 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
               <img src="/concepts/room-teaser.webp" width={1200} height={750} alt="" decoding="async" />
             </span>
             <span className="bl-3d-t">
-              <span className="bl-3d-h">Explore in 3D</span>
+              <span className="bl-3d-h">Take the 3D tour</span>
             </span>
             <span className="bl-3d-go" aria-hidden="true">
               →
