@@ -1,21 +1,28 @@
 export const LINKS = {
   email: "abhayparasharr@gmail.com",
   github: "https://github.com/AbhayParasharhere",
+  portalSource: "https://github.com/AbhayParasharhere/Training_Portal_PI",
   linkedin: "https://linkedin.com/in/parashar-abhay",
 } as const;
 
 export const HERO = {
   /** Two short status pills: who he is, and what he wants. */
-  badge: "2026 CS graduate · Nanaimo, BC",
-  available: "Open to junior roles · Canada",
+  badge: "Nanaimo, BC",
+  available: "Open to junior roles",
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  hook: "Before I wrote software for businesses, I helped run one.",
-  intro: "I build web apps with TypeScript, Python and PostgreSQL. My work ranges from a SQL diagram editor to a CRM I took from proposal to beta with the staff who use it.",
+  intro: "I graduated in 2026. I’ve been building software for clients since 2023.",
+  current: "At Charvar Networks, I work directly with users. I’ve reviewed over 200 pull requests and handle production releases.",
+  ai: "AI project in progress · Gemini and TypeScript",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "View experience",
   getInTouch: "Email me",
+  examples: [
+    { title: "Broker training portal", detail: "Next.js and Django · Source on GitHub", href: LINKS.portalSource },
+    { title: "Forms staff can edit themselves", detail: "PowerCompass Pro · Design decisions", href: "#form-editor" },
+    { title: "Why live updates stopped working", detail: "React and Supabase · Debugging notes", href: "#think" },
+  ],
   resume: "Résumé (PDF)",
 } as const;
 
@@ -63,7 +70,7 @@ export const STORY = {
   },
   problem: {
     label: "Staff",
-    title: "Who decides what goes on a form?",
+    title: "Staff can change the forms themselves.",
     body: [
       "NACL had planned to replace its old CRM with Microsoft Power Apps. I proposed a custom system that would let staff decide what information to collect.",
       "A daily journal needs different fields from an allergy record. I built a form editor so staff could change those fields themselves without waiting for me to ship an update.",
@@ -155,17 +162,21 @@ export const CONTACT = {
   footer: "Designed & built by Abhay Parashar",
 } as const;
 
+export const AI_WORK = {
+  title: "What I’m learning in AI engineering",
+  now: "I’m building a portfolio assistant with TypeScript, Next.js and the Gemini API. When someone asks “What did you build yourself?” I want it to distinguish my work from the team’s and say when my notes don’t cover it.",
+  next: "I’m practising tool calling in TypeScript. Next, I plan to give the assistant a tool to look up individual projects and test its answers against my notes.",
+} as const;
+
 export const ABOUT = [
-  "My mother runs a manufacturing business in India. Before studying computer science, I spent two years helping her manage customer inquiries, prepare proposals and troubleshoot software for the team.",
-  "I’ve since built an operations tool for that same team.",
-  "I’m learning AI engineering by building a portfolio assistant with the Gemini API. One problem I’m working on is getting it to say “I don’t know” when my project notes don’t answer a question.",
+  "At A&A Exports, I spent two years handling customer inquiries, preparing proposals and troubleshooting software. I later built an operations tool for the same team.",
   "I graduated from Vancouver Island University in March 2026 with a BSc in Computer Science, a 4.23/4.33 GPA and three co-op terms. Outside of work, I enjoy boxing, learning languages and building small side projects.",
 ] as const;
 
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "I designed the database and built configurable forms, permissions and reports for PowerCompass Pro. I’ve reviewed 200+ pull requests and handle production releases.",
+    scope: "I proposed PowerCompass Pro, a CRM for a nonprofit, and led development through beta. I designed the database and built the tools staff use to manage forms, permissions and reports.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
@@ -198,7 +209,7 @@ export const EXPERIENCE = [
  */
 export const WORK = [
   {
-    title: "SQL diagram editor", employer: "Input Logic",
+    id: "sql-editor", title: "SQL diagram editor", employer: "Input Logic",
     stack: ["Next.js", "Python", "Django REST Framework"],
     label: "Input Logic · Co-op",
     problem: "A client wanted to visualize a database while writing SQL.",
@@ -210,7 +221,7 @@ export const WORK = [
     href: "",
   },
   {
-    title: "Broker training portal", employer: "Canadian insurance brokerage",
+    id: "training-portal", title: "Broker training portal", employer: "Canadian insurance brokerage",
     stack: ["Next.js", "Django REST", "PostgreSQL", "AWS EC2"],
     label: "Insurance · Production",
     problem: "Brokers needed to take their training and manage client records in one place.",
@@ -219,13 +230,13 @@ export const WORK = [
     outcome: "Live in production for a Canadian insurance brokerage.",
     links: [
       { label: "Open the live portal", url: "https://training-portal-pi.vercel.app" },
-      { label: "Source on GitHub", url: "https://github.com/AbhayParasharhere/Training_Portal_PI" },
+      { label: "Source on GitHub", url: LINKS.portalSource },
     ],
     note: "",
     href: "https://training-portal-pi.vercel.app",
   },
   {
-    title: "Poster generator", employer: "Canadian insurance brokerage",
+    id: "poster-generator", title: "Poster generator", employer: "Canadian insurance brokerage",
     stack: ["React", "Vite", "Django REST", "Docker", "nginx"],
     label: "Insurance · API integration",
     problem: "Insurance advisors needed to personalize branded posters with their own details.",

@@ -60,8 +60,11 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         </div>
         {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
         <div className="bl-copy">
-          <p className="bl-hook">{HERO.hook}</p>
           <p className="bl-intro">{HERO.intro}</p>
+          <p className="bl-current">{HERO.current}</p>
+          <a className="bl-ai-link" href="#ai-development" tabIndex={clone ? -1 : undefined}>
+            {HERO.ai} <span aria-hidden="true">↘</span>
+          </a>
           <div className="bl-ctas">
             <a className="bl-btn bl-btn--main" href="#experience" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
@@ -76,27 +79,40 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
             ) : null}
           </div>
         </div>
-        <button
-          type="button"
-          className="bl-3d"
-          onClick={onEnter}
-          onPointerEnter={onWarm}
-          onFocus={onWarm}
-          tabIndex={clone ? -1 : undefined}
-          data-room-opener={clone ? undefined : "hero"}
-        >
-          <span className="bl-3d-img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/concepts/room-teaser.webp" width={1200} height={750} alt="" decoding="async" />
-          </span>
-          <span className="bl-3d-t">
-            <span className="bl-3d-h">Walk through my work in 3D</span>
-            <span className="bl-3d-s">Optional 3D room. The page works without it.</span>
-          </span>
-          <span className="bl-3d-go" aria-hidden="true">
-            →
-          </span>
-        </button>
+        <div className="bl-sampler">
+          <nav className="bl-selected" aria-label="Selected work">
+            <p className="bl-eyebrow">Selected work</p>
+            {HERO.examples.map(({ title, detail, href }) => (
+              <a key={href} href={href} tabIndex={clone ? -1 : undefined}
+                target={href.startsWith("https:") ? "_blank" : undefined}
+                rel={href.startsWith("https:") ? "noopener noreferrer" : undefined}>
+                <strong>{title}</strong>
+                <span>{detail}</span>
+                <i aria-hidden="true">{href.startsWith("https:") ? "↗" : "↘"}</i>
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="bl-3d"
+            onClick={onEnter}
+            onPointerEnter={onWarm}
+            onFocus={onWarm}
+            tabIndex={clone ? -1 : undefined}
+            data-room-opener={clone ? undefined : "hero"}
+          >
+            <span className="bl-3d-img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/concepts/room-teaser.webp" width={1200} height={750} alt="" decoding="async" />
+            </span>
+            <span className="bl-3d-t">
+              <span className="bl-3d-h">Take the 3D tour</span>
+            </span>
+            <span className="bl-3d-go" aria-hidden="true">
+              →
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

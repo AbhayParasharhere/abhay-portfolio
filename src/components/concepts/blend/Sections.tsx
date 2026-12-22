@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import {
   ABOUT,
+  AI_WORK,
   BUILDING,
   CONTACT,
   EXPERIENCE,
@@ -92,9 +93,14 @@ export function Story() {
   const details = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const reveal = () => {
-      if (location.hash !== "#story" || !details.current) return;
-      details.current.open = true;
-      details.current.scrollIntoView({ block: "start" });
+      const panel = details.current;
+      if (!panel) return;
+      const target = ["#board-dashboard", "#form-editor"].includes(location.hash)
+        ? panel.querySelector(location.hash)
+        : location.hash === "#story" ? panel : null;
+      if (!target) return;
+      panel.open = true;
+      target.scrollIntoView({ block: "start" });
     };
     reveal();
     window.addEventListener("hashchange", reveal);
@@ -108,7 +114,7 @@ export function Story() {
   ];
   return (
     <details id="story" ref={details} className="bl-story" onToggle={e => {
-      if (!e.currentTarget.open && location.hash === "#story")
+      if (!e.currentTarget.open && ["#story", "#board-dashboard", "#form-editor"].includes(location.hash))
         history.replaceState(history.state, "", location.pathname + location.search);
     }}>
       <summary>
@@ -141,7 +147,7 @@ export function Story() {
         </div>
       </section>
       {chapters.map(({ key, id, label, title, body }, i) => (
-        <section key={key} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
+        <section key={key} id={key === "decision" ? "board-dashboard" : key === "problem" ? "form-editor" : undefined} className="pc-chapter" aria-labelledby={`pc-${id}`} data-section={`case-study-${id}`}>
           <div className="pc-narrative">
             <p className="bl-eyebrow">0{i + 1} / {label}</p>
             <h3 id={`pc-${id}`}>{title}</h3>
@@ -194,6 +200,11 @@ export function About() {
           {ABOUT.map((t, i) => (
             <p key={i} className="bl-rv" style={d(i)}>{t}</p>
           ))}
+          <section className="bl-card bl-ai-note" id="ai-development" aria-labelledby="ai-title">
+            <h3 id="ai-title">{AI_WORK.title}</h3>
+            <p>{AI_WORK.now}</p>
+            <p>{AI_WORK.next}</p>
+          </section>
         </div>
         <div className="bl-side">
           <div className="bl-card bl-rv" style={d(1)}>
@@ -257,7 +268,7 @@ export function Work() {
         {WORK.map((p, i) => {
           const img = WORK_IMG[i];
           return (
-            <article className="bl-proj" key={p.title}>
+            <article className="bl-proj" id={p.id} key={p.title}>
               <div className="bl-proj-fig bl-rv">
                 <div className="bl-tilt" data-tilt>
                   <div className={`bl-win ${"erd" in img ? "bl-erd" : ""}`}>
