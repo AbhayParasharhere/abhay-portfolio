@@ -287,20 +287,12 @@ export function Work() {
                 <h3 className="bl-disp bl-proj-t">{p.title}</h3>
                 <dl className="bl-facts">
                   <div>
-                    <dt>The problem</dt>
-                    <dd>{p.problem}</dd>
+                    <dt>What it does</dt>
+                    <dd>{p.result}</dd>
                   </div>
                   <div>
-                    <dt>What I did</dt>
+                    <dt>What I built</dt>
                     <dd>{p.contribution}</dd>
-                  </div>
-                  <div>
-                    <dt>The hard part</dt>
-                    <dd>{p.challenge}</dd>
-                  </div>
-                  <div>
-                    <dt>Outcome</dt>
-                    <dd>{p.outcome}</dd>
                   </div>
                 </dl>
                 <ul className="bl-stack">
