@@ -14,7 +14,7 @@ export const HERO = {
   headline: "Full-stack software engineer",
   intro: "I graduated in 2026. I’ve been building software for clients since 2023.",
   current: "At Charvar Networks, I work directly with users. I’ve reviewed over 200 pull requests and handle production releases.",
-  ai: "AI project in progress · Gemini and TypeScript",
+  ai: "Studying AI engineering · Python, FastAPI, RAG",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
   seeWork: "View experience",
   getInTouch: "Email me",
@@ -163,9 +163,9 @@ export const CONTACT = {
 } as const;
 
 export const AI_WORK = {
-  title: "What I’m learning in AI engineering",
-  now: "I’m building a portfolio assistant with TypeScript, Next.js and the Gemini API. When someone asks “What did you build yourself?” I want it to distinguish my work from the team’s and say when my notes don’t cover it.",
-  next: "I’m practising tool calling in TypeScript. Next, I plan to give the assistant a tool to look up individual projects and test its answers against my notes.",
+  title: "AI engineering coursework",
+  now: "I’m studying how to build LLM applications with Python and FastAPI, from tool calling to retrieval-augmented generation (RAG).",
+  stack: "For retrieval, I’m learning how to search document embeddings with PostgreSQL and pgvector.",
 } as const;
 
 export const ABOUT = [

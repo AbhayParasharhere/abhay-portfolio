@@ -203,7 +203,7 @@ export function About() {
           <section className="bl-card bl-ai-note" id="ai-development" aria-labelledby="ai-title">
             <h3 id="ai-title">{AI_WORK.title}</h3>
             <p>{AI_WORK.now}</p>
-            <p>{AI_WORK.next}</p>
+            <p>{AI_WORK.stack}</p>
           </section>
         </div>
         <div className="bl-side">
