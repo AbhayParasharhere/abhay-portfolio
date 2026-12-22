@@ -1,24 +1,26 @@
 export const LINKS = {
   email: "abhayparasharr@gmail.com",
   github: "https://github.com/AbhayParasharhere",
+  portalSource: "https://github.com/AbhayParasharhere/Training_Portal_PI",
   linkedin: "https://linkedin.com/in/parashar-abhay",
 } as const;
 
 export const HERO = {
   /** Two short status pills: who he is, and what he wants. */
-  badge: "Nanaimo, BC · 2026 CS grad",
-  available: "Open to junior roles in Canada",
+  badge: "Nanaimo, BC",
+  available: "Open to junior roles",
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  intro: "I like working directly with clients. Once they show me what slows them down, I build a first version and test it with them.",
+  intro: "I graduated in 2026. I’ve been building software for clients since 2023.",
+  current: "At Charvar Networks, I work directly with users. I’ve reviewed over 200 pull requests and handle production releases.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "See my experience",
+  seeWork: "View experience",
   getInTouch: "Email me",
   examples: [
-    { title: "Forms staff can change without a developer", detail: "PowerCompass Pro · Form editor", href: "#form-editor" },
-    { title: "Turning SQL into interactive diagrams", detail: "Input Logic · Python and Next.js", href: "#sql-editor" },
-    { title: "Fixing a bug that stopped live updates", detail: "A&A Exports · React and Supabase", href: "#think" },
+    { title: "Broker training portal", detail: "Next.js and Django · Source on GitHub", href: LINKS.portalSource },
+    { title: "Forms staff can edit themselves", detail: "PowerCompass Pro · Design decisions", href: "#form-editor" },
+    { title: "Why live updates stopped working", detail: "React and Supabase · Debugging notes", href: "#think" },
   ],
   resume: "Résumé (PDF)",
 } as const;
@@ -168,7 +170,7 @@ export const ABOUT = [
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "I proposed PowerCompass Pro and led development through beta. I designed the database and permissions. I’ve reviewed 200+ pull requests and handle production releases.",
+    scope: "I proposed PowerCompass Pro, a CRM for a nonprofit, and led development through beta. I designed the database and built the tools staff use to manage forms, permissions and reports.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
@@ -222,7 +224,7 @@ export const WORK = [
     outcome: "Live in production for a Canadian insurance brokerage.",
     links: [
       { label: "Open the live portal", url: "https://training-portal-pi.vercel.app" },
-      { label: "Source on GitHub", url: "https://github.com/AbhayParasharhere/Training_Portal_PI" },
+      { label: "Source on GitHub", url: LINKS.portalSource },
     ],
     note: "",
     href: "https://training-portal-pi.vercel.app",

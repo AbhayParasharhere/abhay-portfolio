@@ -61,6 +61,7 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
         <div className="bl-copy">
           <p className="bl-intro">{HERO.intro}</p>
+          <p className="bl-current">{HERO.current}</p>
           <div className="bl-ctas">
             <a className="bl-btn bl-btn--main" href="#experience" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
@@ -79,10 +80,12 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
           <nav className="bl-selected" aria-label="Selected work">
             <p className="bl-eyebrow">Selected work</p>
             {HERO.examples.map(({ title, detail, href }) => (
-              <a key={href} href={href} tabIndex={clone ? -1 : undefined}>
+              <a key={href} href={href} tabIndex={clone ? -1 : undefined}
+                target={href.startsWith("https:") ? "_blank" : undefined}
+                rel={href.startsWith("https:") ? "noopener noreferrer" : undefined}>
                 <strong>{title}</strong>
                 <span>{detail}</span>
-                <i aria-hidden="true">↘</i>
+                <i aria-hidden="true">{href.startsWith("https:") ? "↗" : "↘"}</i>
               </a>
             ))}
           </nav>
