@@ -11,10 +11,9 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  hook: "I work directly with the people who use my software.",
-  intro: "I asked a nonprofit’s board to walk me through the reports staff prepared by hand. I built a dashboard so board members could look up the numbers themselves.",
+  intro: "I’m building the CRM I pitched to a nonprofit. Their staff test it with me and help decide what changes next.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "Explore my work",
+  seeWork: "Experience",
   getInTouch: "Email me",
   resume: "Résumé (PDF)",
 } as const;
@@ -164,7 +163,7 @@ export const ABOUT = [
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "I took PowerCompass Pro from proposal to beta. I designed the database, built the permissions system and reviewed 200+ pull requests. I also handle production releases.",
+    scope: "I designed the database and permissions for PowerCompass Pro, now in beta. I’ve reviewed 200+ pull requests and handle production releases.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
@@ -197,7 +196,7 @@ export const EXPERIENCE = [
  */
 export const WORK = [
   {
-    title: "SQL diagram editor", employer: "Input Logic",
+    id: "sql-editor", title: "SQL diagram editor", employer: "Input Logic",
     stack: ["Next.js", "Python", "Django REST Framework"],
     label: "Input Logic · Co-op",
     problem: "A client wanted to visualize a database while writing SQL.",
@@ -209,7 +208,7 @@ export const WORK = [
     href: "",
   },
   {
-    title: "Broker training portal", employer: "Canadian insurance brokerage",
+    id: "training-portal", title: "Broker training portal", employer: "Canadian insurance brokerage",
     stack: ["Next.js", "Django REST", "PostgreSQL", "AWS EC2"],
     label: "Insurance · Production",
     problem: "Brokers needed to take their training and manage client records in one place.",
@@ -224,7 +223,7 @@ export const WORK = [
     href: "https://training-portal-pi.vercel.app",
   },
   {
-    title: "Poster generator", employer: "Canadian insurance brokerage",
+    id: "poster-generator", title: "Poster generator", employer: "Canadian insurance brokerage",
     stack: ["React", "Vite", "Django REST", "Docker", "nginx"],
     label: "Insurance · API integration",
     problem: "Insurance advisors needed to personalize branded posters with their own details.",

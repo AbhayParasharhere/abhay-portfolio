@@ -184,23 +184,14 @@
   gap: 0.7em;
   align-content: end;
 }
-.bl-intro,
-.bl-hook {
+.bl-intro {
   margin: 0;
   max-width: 64ch;
   font-size: 14.5px;
   line-height: 1.45;
   color: var(--ink-soft);
 }
-.bl-hook {
-  width: fit-content;
-  background: transparent;
-  color: var(--ink-hero);
-  font-weight: 600;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: inset 0 -0.38em 0 color-mix(in oklab, var(--accent) 38%, var(--paper));
-}
+
 .bl-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -254,7 +245,6 @@
 
 /* ───────── the 3D entry: a real picture of the room, one clear label, one arrow ───────── */
 .bl-3d {
-  grid-area: card;
   appearance: none;
   border: 0;
   padding: 0;
@@ -580,8 +570,7 @@
     font-size: clamp(30px, 3.3vw, 52px);
     margin-top: 2.2vh;
   }
-  .bl-intro,
-  .bl-hook {
+  .bl-intro {
     font-size: clamp(15px, 1.25vw, 19px);
     line-height: 1.55;
     max-width: 56ch;
@@ -644,8 +633,7 @@
     font-size: clamp(28px, 3vw, 42px);
     margin-top: 1.4vh;
   }
-  .bl-intro,
-  .bl-hook {
+  .bl-intro {
     font-size: 14.5px;
     line-height: 1.45;
   }
@@ -662,8 +650,7 @@
   }
 }
 @media (max-width: 899px) and (max-height: 760px) {
-  .bl-intro,
-  .bl-hook {
+  .bl-intro {
     font-size: 13px;
     line-height: 1.4;
   }
@@ -700,8 +687,7 @@
   .bl-headline {
     font-size: 23px;
   }
-  .bl-intro,
-  .bl-hook {
+  .bl-intro {
     font-size: 12.5px;
     line-height: 1.36;
   }
@@ -763,15 +749,11 @@
 @media (max-width: 899px) {
   .bl-face-in { row-gap: 16px; }
   .bl-copy { gap: 12px; }
-  .bl-intro, .bl-hook {
+  .bl-intro {
     font-size: 16px;
     line-height: 1.45;
   }
-  .bl-hook {
-    box-shadow: none;
-    font-weight: 700;
-    text-wrap: balance;
-  }
+
   .bl-ctas { gap: 8px 16px; margin-top: 2px; }
   .bl-3d { min-height: 76px; }
   .bl-3d-img { min-height: 72px; }
@@ -784,3 +766,70 @@
 }
 
 .bl #board-dashboard { scroll-margin-top: var(--head); }
+
+.bl .bl-face .bl-intro {
+  color: var(--ink-hero);
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.38;
+  max-width: 43ch;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.bl-sampler { grid-area: card; display: grid; gap: 18px; min-width: 0; }
+.bl-selected .bl-eyebrow { margin-bottom: 8px; font-size: 11px; }
+.bl-selected a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  border-top: 1px solid color-mix(in oklab,currentColor 24%,transparent);
+  color: inherit;
+  font-size: clamp(16px,1.27vw,20px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.bl-selected a span { font-size: 13px; letter-spacing: 0; }
+.bl-selected i { font: 20px/1 var(--font-hanken),sans-serif; }
+.bl-selected a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.bl .bl-proj[id] { scroll-margin-top: calc(var(--head) + 20px); }
+@media (min-width:900px) {
+  .bl-sampler {
+    align-self: center; height: min(100%,740px); min-height: 0;
+    grid-template-rows: minmax(0,1fr) auto; gap: 0;
+    background: var(--card); color: var(--bone); border-radius: 7px;
+  }
+  .bl-sampler .bl-3d { grid-row: 1; height: 100%; border-radius: 6px 6px 0 0; }
+  .bl-sampler .bl-3d-img { grid-row: 1; }
+  .bl-sampler .bl-3d-t, .bl-sampler .bl-3d-go { grid-row: 2; }
+  .bl-selected { padding: 10px 18px 14px; }
+  .bl-selected .bl-eyebrow, .bl-selected i { color: var(--signal); }
+  .bl-selected a span { color: var(--card-sub); }
+  .bl-selected a { min-height: clamp(44px,6vh,62px); }
+}
+@media (max-width:899px) {
+  .bl-sampler { margin-top: 6px; }
+  .bl-selected .bl-eyebrow, .bl-selected i { color: var(--accent); }
+  .bl-selected a span { color: var(--ink-soft); }
+  .bl-face .bl-nrow { --cap: min(10svh, 90px); }
+}
+@media (max-width:359px) {
+  .bl-selected a span { display: none; }
+  .bl-selected a { grid-template-columns: 1fr auto; }
+}
+@media (min-width:900px) and (max-height:650px) {
+  .bl .bl-face .bl-intro { font-size: 16px; }
+  .bl-face .bl-nrow { --cap: 12vh; }
+}
+
+@media (max-width: 520px) {
+  .bl-face .bl-headline { font-size: clamp(18px, 5.5vw, 28px); max-width: none; margin-top: 0; }
+  .bl .bl-face .bl-intro { font-size: 17px; }
+  .bl-face .bl-badge { font-size: 12px; }
+  .bl-hello { display: none; }
+}
+@media (max-width: 520px) and (max-height: 760px) {
+  .bl-face-in { row-gap: 12px; }
+  .bl-face .bl-nrow { --cap: 9svh; }
+  .bl-sampler { gap: 12px; }
+}

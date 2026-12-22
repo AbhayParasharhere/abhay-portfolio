@@ -262,7 +262,7 @@ export function Work() {
         {WORK.map((p, i) => {
           const img = WORK_IMG[i];
           return (
-            <article className="bl-proj" key={p.title}>
+            <article className="bl-proj" id={p.id} key={p.title}>
               <div className="bl-proj-fig bl-rv">
                 <div className="bl-tilt" data-tilt>
                   <div className={`bl-win ${"erd" in img ? "bl-erd" : ""}`}>
