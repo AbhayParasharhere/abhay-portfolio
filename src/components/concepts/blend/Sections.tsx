@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import {
   ABOUT,
+  AI_WORK,
   BUILDING,
   CONTACT,
   EXPERIENCE,
@@ -199,6 +200,11 @@ export function About() {
           {ABOUT.map((t, i) => (
             <p key={i} className="bl-rv" style={d(i)}>{t}</p>
           ))}
+          <section className="bl-card bl-ai-note" id="ai-development" aria-labelledby="ai-title">
+            <h3 id="ai-title">{AI_WORK.title}</h3>
+            <p>{AI_WORK.now}</p>
+            <p>{AI_WORK.next}</p>
+          </section>
         </div>
         <div className="bl-side">
           <div className="bl-card bl-rv" style={d(1)}>

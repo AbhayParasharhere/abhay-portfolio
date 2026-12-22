@@ -62,6 +62,9 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         <div className="bl-copy">
           <p className="bl-intro">{HERO.intro}</p>
           <p className="bl-current">{HERO.current}</p>
+          <a className="bl-ai-link" href="#ai-development" tabIndex={clone ? -1 : undefined}>
+            {HERO.ai} <span aria-hidden="true">↘</span>
+          </a>
           <div className="bl-ctas">
             <a className="bl-btn bl-btn--main" href="#experience" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>
