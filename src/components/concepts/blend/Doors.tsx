@@ -61,7 +61,12 @@ function HeroFace({ kind, onEnter, onWarm }: FaceProps) {
         {clone ? <p className="bl-headline">{HERO.headline}</p> : <h2 className="bl-headline">{HERO.headline}</h2>}
         <div className="bl-copy">
           <p className="bl-hook">{HERO.hook}</p>
-          <p className="bl-intro">{HERO.intro}</p>
+          <p className="bl-intro">
+            {HERO.intro}{" "}
+            <a href="#board-dashboard" tabIndex={clone ? -1 : undefined} style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "0.18em" }}>
+              See the dashboard design
+            </a>
+          </p>
           <div className="bl-ctas">
             <a className="bl-btn bl-btn--main" href="#experience" tabIndex={clone ? -1 : undefined}>
               {HERO.seeWork} <span aria-hidden="true">↓</span>

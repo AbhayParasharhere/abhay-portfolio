@@ -11,10 +11,10 @@ export const HERO = {
   hello: "Hi, I’m",
   name: "Abhay Parashar.",
   headline: "Full-stack software engineer",
-  hook: "Before I wrote software for businesses, I helped run one.",
-  intro: "I build web apps with TypeScript, Python and PostgreSQL. My work ranges from a SQL diagram editor to a CRM I took from proposal to beta with the staff who use it.",
+  hook: "I work directly with the people who use my software.",
+  intro: "I asked a nonprofit’s board to walk me through the reports staff prepared by hand. I built a dashboard so board members could look up the numbers themselves.",
   looking: "I’m looking for a full-time junior software engineering role in Canada.",
-  seeWork: "View experience",
+  seeWork: "Explore my work",
   getInTouch: "Email me",
   resume: "Résumé (PDF)",
 } as const;
@@ -156,8 +156,7 @@ export const CONTACT = {
 } as const;
 
 export const ABOUT = [
-  "My mother runs a manufacturing business in India. Before studying computer science, I spent two years helping her manage customer inquiries, prepare proposals and troubleshoot software for the team.",
-  "I’ve since built an operations tool for that same team.",
+  "At A&A Exports, I spent two years handling customer inquiries, preparing proposals and troubleshooting software. I later built an operations tool for the same team.",
   "I’m learning AI engineering by building a portfolio assistant with the Gemini API. One problem I’m working on is getting it to say “I don’t know” when my project notes don’t answer a question.",
   "I graduated from Vancouver Island University in March 2026 with a BSc in Computer Science, a 4.23/4.33 GPA and three co-op terms. Outside of work, I enjoy boxing, learning languages and building small side projects.",
 ] as const;
@@ -165,7 +164,7 @@ export const ABOUT = [
 export const EXPERIENCE = [
   {
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
-    scope: "I designed the database and built configurable forms, permissions and reports for PowerCompass Pro. I’ve reviewed 200+ pull requests and handle production releases.",
+    scope: "I took PowerCompass Pro from proposal to beta. I designed the database, built the permissions system and reviewed 200+ pull requests. I also handle production releases.",
     bullets: [
       "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
       "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",

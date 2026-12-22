@@ -782,3 +782,5 @@
   .bl-btn { font-size: 14px; gap: 6px; }
   .bl-btn--main { padding-inline: 13px; }
 }
+
+.bl #board-dashboard { scroll-margin-top: var(--head); }
