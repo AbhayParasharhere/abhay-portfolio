@@ -78,10 +78,10 @@ export const STORY = {
   },
   decision: {
     label: "The board",
-    title: "What was the board trying to decide?",
+    title: "Board members can look up the numbers themselves.",
     body: [
-      "Staff prepared reports by hand for NACL’s board. Before designing the dashboard, I asked board members to show me how they used those reports.",
-      "We worked through actual decisions together. I built a Next.js dashboard around the questions that came up. Board members now look up the figures themselves.",
+      "NACL staff used to prepare board reports by hand. I asked board members to walk me through the decisions they made with those reports.",
+      "Their questions guided which figures I included in the Next.js dashboard.",
     ],
   },
   built: {
@@ -178,14 +178,14 @@ export const EXPERIENCE = [
     company: "Charvar Networks", role: "Lead Software Engineer", type: "Full-time", period: "Jan 2024 – Present", primary: true,
     scope: "I proposed PowerCompass Pro, a CRM for a nonprofit, and led development through beta. I designed the database and built the tools staff use to manage forms, permissions and reports.",
     bullets: [
-      "Led PowerCompass Pro from the initial proposal through beta. Designed the database and built configurable forms, role-based access and reporting for a multi-tenant CRM designed to support multiple organizations.",
-      "As the main code reviewer, I reviewed 200+ pull requests before they merged, and I handle production deployments.",
+      "I proposed PowerCompass Pro and led development through beta. I designed the database and built configurable forms, role-based access and reporting.",
+      "I reviewed over 200 pull requests and handle production releases.",
       "Built scheduled alerts for the app, email and Microsoft Teams. Administrators can preview and test an alert before turning it on.",
     ],
   },
   {
     company: "Input Logic", role: "Full Stack Developer", type: "Co-op", period: "May – Sep 2023", primary: true,
-    scope: "I wrote a Python parser that turns SQL into an interactive diagram. In Next.js, I built the logic that keeps tables connected as you drag them.",
+    scope: "During my co-op, I built a SQL diagram editor for a client while contributing to other projects on the team.",
     bullets: [
       "Built an interactive database diagramming tool with Next.js and Django REST Framework. Wrote the SQL parser and the rendering logic that keeps relationships visible as users move tables around.",
       "Delivered the tool in one co-op term while contributing to other client projects with the development team.",
@@ -212,10 +212,8 @@ export const WORK = [
     id: "sql-editor", title: "SQL diagram editor", employer: "Input Logic",
     stack: ["Next.js", "Python", "Django REST Framework"],
     label: "Input Logic · Co-op",
-    problem: "A client wanted to visualize a database while writing SQL.",
-    contribution: "I built the parser in Python and the interactive diagram in Next.js, in one co-op term.",
-    challenge: "Keeping the diagram readable as tables moved. I worked out how to recalculate the connecting lines as the user drags each table.",
-    outcome: "Delivered in one co-op term alongside other client work.",
+    result: "Developers can see how tables relate to each other as they write SQL.",
+    contribution: "I wrote a Python parser to identify tables and relationships. The Next.js editor redraws the connections as you drag a table.",
     links: [],
     note: "Client work. The code is private.",
     href: "",
@@ -224,10 +222,8 @@ export const WORK = [
     id: "training-portal", title: "Broker training portal", employer: "Canadian insurance brokerage",
     stack: ["Next.js", "Django REST", "PostgreSQL", "AWS EC2"],
     label: "Insurance · Production",
-    problem: "Brokers needed to take their training and manage client records in one place.",
-    contribution: "I built the portal in Next.js, with a Django REST API and PostgreSQL behind it.",
-    challenge: "Two separately deployed apps, Next.js on Vercel and Django on AWS EC2, had to work together behind JWT sign-in.",
-    outcome: "Live in production for a Canadian insurance brokerage.",
+    result: "Brokers can track their training and check upcoming policy renewals from one dashboard.",
+    contribution: "I built the Next.js dashboard and video player, along with the Django API that tracks completed lessons and controls access for brokers and admins.",
     links: [
       { label: "Open the live portal", url: "https://training-portal-pi.vercel.app" },
       { label: "Source on GitHub", url: LINKS.portalSource },
@@ -237,12 +233,10 @@ export const WORK = [
   },
   {
     id: "poster-generator", title: "Poster generator", employer: "Canadian insurance brokerage",
-    stack: ["React", "Vite", "Django REST", "Docker", "nginx"],
-    label: "Insurance · API integration",
-    problem: "Insurance advisors needed to personalize branded posters with their own details.",
-    contribution: "I built a React editor that lets advisors personalize posters in their browser, and connected it to the brokerage’s existing backend through a proxy so they could sign in with their accounts.",
-    challenge: "The editor had to work with a backend that already existed, so I routed requests through a proxy and set up the Docker and nginx deployment.",
-    outcome: "Delivered as paid client work.",
+    stack: ["React", "IMG.LY", "Django REST", "Docker", "nginx"],
+    label: "Insurance · AI background removal",
+    result: "Advisors can add a headshot to a branded template and download a poster sized for the social platform they choose.",
+    contribution: "I built the React editor and integrated IMG.LY’s AI background removal. It runs in the browser, so advisors can prepare a headshot without a separate photo editor.",
     links: [{ label: "Source on GitHub", url: "https://github.com/AbhayParasharhere/Poster-maker-frontend" }],
     note: "",
     href: "",
@@ -260,9 +254,9 @@ export const NOTEWORTHY = {
 } as const;
 
 export const TAKES = [
-  { title: "The first fix", body: "I switched to a shared Supabase client in an operations tool I built for A&A Exports. That stopped two requests from trying to refresh the same token at once. Then a live subscription started throwing an error." },
-  { title: "How I reproduced it", body: "React Strict Mode ran the effect twice in development. Both runs requested a channel named after the same table, so the shared client returned the same channel twice. The second run tried to add a listener after the first had already subscribed. Supabase rejects that." },
-  { title: "The change that worked", body: "I kept the shared client and gave each run of the effect a unique channel name. Each listener could attach before its own channel subscribed, and the token refresh fix stayed in place." },
+  { title: "Live updates stopped", body: "At A&A Exports, two requests sometimes tried to refresh the same sign-in token at once. Sharing one Supabase client fixed that, but live updates started failing in development." },
+  { title: "Two listeners, one channel", body: "React Strict Mode ran my effect twice. Both runs asked for a channel named after the same table. The shared client returned the same channel, and Supabase rejected the second listener because the channel was already subscribed." },
+  { title: "One client, separate channels", body: "I gave each run of the effect a unique channel name. Live updates worked again, and the shared client still handled token refreshes." },
 ] as const;
 
 export const SECTIONS = {

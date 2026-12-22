@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ABOUT,
+  AI_WORK,
   BUILDING,
   CONTACT,
   EXPERIENCE,
@@ -65,9 +66,9 @@ const BLURB: Record<StationId, string> = {
     "Scheduled database jobs that send alerts in the app, by email and to Microsoft Teams.",
   agent:
     "For A&A Exports, I designed an operations tool where staff can review proposed changes before accepting them.",
-  erd: WORK[0].problem,
-  training: WORK[1].problem,
-  poster: WORK[2].problem,
+  erd: WORK[0].result,
+  training: WORK[1].result,
+  poster: WORK[2].result,
   experience: `${EXPERIENCE.length} roles. Most recent: ${EXPERIENCE[0].role}, ${EXPERIENCE[0].company}.`,
   contact: firstSentence(CONTACT.body),
   about: firstSentence(ABOUT[0]),
@@ -187,20 +188,12 @@ function PanelBody({
           <h3 id="bl-panel-h">{work.title}</h3>
           <dl className="bl-p-facts">
             <div>
-              <dt>The problem</dt>
-              <dd>{work.problem}</dd>
+              <dt>What it does</dt>
+              <dd>{work.result}</dd>
             </div>
             <div>
-              <dt>What I did</dt>
+              <dt>What I built</dt>
               <dd>{work.contribution}</dd>
-            </div>
-            <div>
-              <dt>The hard part</dt>
-              <dd>{work.challenge}</dd>
-            </div>
-            <div>
-              <dt>Outcome</dt>
-              <dd>{work.outcome}</dd>
             </div>
           </dl>
           <Stack items={work.stack} />
@@ -265,7 +258,7 @@ function PanelBody({
       {id === "about" && (
         <>
           <h3 id="bl-panel-h">{SECTIONS.about}</h3>
-          {ABOUT.map((t) => (
+          {[...ABOUT, AI_WORK.now, AI_WORK.stack].map((t) => (
             <p key={t.slice(0, 20)}>{t}</p>
           ))}
           <p className="bl-eyebrow" style={{ marginTop: 18 }}>
